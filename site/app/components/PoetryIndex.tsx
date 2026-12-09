@@ -1,111 +1,140 @@
-"use client";
-
-import { useState } from "react";
+import Link from "next/link";
 import type { PublicPoem } from "../lib/poetry";
+import ArchiveFilters from "./ArchiveFilters";
 import PoemCard from "./PoemCard";
 
-export default function PoetryIndex({ poems }: { poems: PublicPoem[] }) {
-  const [search, setSearch] = useState("");
-  const [theme, setTheme] = useState("");
-  const [collection, setCollection] = useState("");
-  const [form, setForm] = useState("");
-  const themes = [...new Set(poems.flatMap((poem) => poem.themes))].sort();
-  const collections = [...new Set(poems.map((poem) => poem.collection))].sort();
-  const forms = [...new Set(poems.map((poem) => poem.form))].sort();
-  const query = search.trim().toLocaleLowerCase();
-  const filtered = poems.filter(
-    (poem) =>
-      (!theme || poem.themes.includes(theme)) &&
-      (!collection || poem.collection === collection) &&
-      (!form || poem.form === form) &&
-      [poem.title, poem.summary, ...poem.poemLines]
-        .join(" ")
-        .toLocaleLowerCase()
-        .includes(query),
+export type ArchiveQuery = Record<string, string | string[] | undefined>;
+const normalize = (s: string) =>
+  s
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”]/g, '"')
+    .toLocaleLowerCase("en")
+    .replace(/\s+/g, " ")
+    .trim();
+export default function PoetryIndex({
+  poems,
+  query,
+}: {
+  poems: PublicPoem[];
+  query: ArchiveQuery;
+}) {
+  const param = (name: string) =>
+    typeof query[name] === "string" ? (query[name] as string) : "";
+  const values = Object.fromEntries(
+    ["q", "theme", "collection", "form", "sort"].map((k) => [k, param(k)]),
   );
+  const term = normalize(values.q);
+  const filtered = poems.filter(
+    (p) =>
+      (!values.theme || p.themes.includes(values.theme)) &&
+      (!values.collection || p.collections.includes(values.collection)) &&
+      (!values.form || p.form === values.form) &&
+      (!term ||
+        normalize([p.title, ...p.poemLines, p.summary].join(" ")).includes(
+          term,
+        )),
+  );
+  filtered.sort((a, b) => {
+    const dates = (a.displayDate || "").localeCompare(b.displayDate || "");
+    return (
+      (values.sort === "title"
+        ? 0
+        : values.sort === "oldest"
+          ? dates
+          : -dates) || a.title.localeCompare(b.title, "en")
+    );
+  });
+  const perPage = 18;
+  const pages = Math.max(1, Math.ceil(filtered.length / perPage));
+  const page = Math.min(
+    pages,
+    Math.max(1, Number.parseInt(param("page"), 10) || 1),
+  );
+  const url = (n: number) => {
+    const params = new URLSearchParams();
+    for (const [k, v] of Object.entries(values)) if (v) params.set(k, v);
+    if (n > 1) params.set("page", String(n));
+    return "/poetry" + (params.size ? "?" + params : "");
+  };
+  const facet = (
+    name: string,
+    label: string,
+    all: string,
+    items: string[],
+  ) => ({
+    name,
+    label,
+    options: [
+      { value: "", label: all },
+      ...Array.from(new Set(items))
+        .sort()
+        .map((s) => ({ value: s, label: s })),
+    ],
+  });
+  const choices = [
+    facet(
+      "theme",
+      "Theme",
+      "All themes",
+      poems.flatMap((p) => p.themes),
+    ),
+    facet(
+      "collection",
+      "Collection",
+      "All collections",
+      poems.flatMap((p) => p.collections),
+    ),
+    facet(
+      "form",
+      "Form",
+      "All forms",
+      poems.map((p) => p.form),
+    ),
+    {
+      name: "sort",
+      label: "Sort",
+      options: [
+        { value: "", label: "Latest first" },
+        { value: "oldest", label: "Oldest first" },
+        { value: "title", label: "Title A–Z" },
+      ],
+    },
+  ];
   return (
     <>
-      <form
-        className="poetry-filters"
-        role="search"
-        onSubmit={(event) => event.preventDefault()}
-      >
-        <div className="filter-field">
-          <label htmlFor="poetry-search">Find a poem</label>
-          <input
-            id="poetry-search"
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="A title, a word, a line…"
-          />
-        </div>
-        <div className="filter-field">
-          <label htmlFor="poetry-theme">Theme</label>
-          <select
-            id="poetry-theme"
-            value={theme}
-            onChange={(event) => setTheme(event.target.value)}
-          >
-            <option value="">All themes</option>
-            {themes.map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
-        </div>
-        <div className="filter-field">
-          <label htmlFor="poetry-collection">Collection</label>
-          <select
-            id="poetry-collection"
-            value={collection}
-            onChange={(event) => setCollection(event.target.value)}
-          >
-            <option value="">All collections</option>
-            {collections.map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
-        </div>
-        <div className="filter-field">
-          <label htmlFor="poetry-form">Form</label>
-          <select
-            id="poetry-form"
-            value={form}
-            onChange={(event) => setForm(event.target.value)}
-          >
-            <option value="">All forms</option>
-            {forms.map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
-        </div>
-        {(search || theme || collection || form) && (
-          <button
-            type="button"
-            onClick={() => {
-              setSearch("");
-              setTheme("");
-              setCollection("");
-              setForm("");
-            }}
-          >
-            Clear filters
-          </button>
-        )}
-      </form>
-      <p className="results-count" role="status">
-        {filtered.length} {filtered.length === 1 ? "poem" : "poems"}
-      </p>
+      <ArchiveFilters values={values} choices={choices} />
+      <div className="archive-status">
+        <p role="status">
+          {filtered.length} {filtered.length === 1 ? "poem" : "poems"}
+          {pages > 1 ? " · Page " + page + " of " + pages : ""}
+        </p>
+      </div>
       <h2 className="visually-hidden">Poems</h2>
       <div className="poem-grid">
-        {filtered.map((poem) => (
-          <PoemCard key={poem.slug} poem={poem} />
+        {filtered.slice((page - 1) * perPage, page * perPage).map((p) => (
+          <PoemCard poem={p} key={p.slug} />
         ))}
       </div>
       {!filtered.length && (
-        <p className="empty-results">
-          No poems match those filters. Try another word or clear your filters.
+        <p className="reading-note">
+          No poems matched. Try a shorter phrase or clear the filters.
         </p>
+      )}
+      {pages > 1 && (
+        <nav className="page-turn" aria-label="Archive pagination">
+          {page > 1 && (
+            <Link href={url(page - 1)} rel="prev">
+              ← Previous page
+            </Link>
+          )}
+          {page < pages && (
+            <Link href={url(page + 1)} rel="next">
+              Next page →
+            </Link>
+          )}
+        </nav>
       )}
     </>
   );

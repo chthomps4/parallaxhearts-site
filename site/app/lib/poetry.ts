@@ -24,13 +24,16 @@ export type PublicPoem = {
   imageHeight?: number | null;
   shareImage: string | null;
   featured: boolean;
+  author: string;
+  collections: string[];
+  displayDate: string | null;
+  facebook: { url: string | null; date: string; channel: string }[];
+  music: { title: string; credit: string; url: string }[];
+  italicLines: number[];
+  editionNote: string | null;
 };
 
-const poems: (PublicPoem & {
-  status: string;
-  textVerified: boolean;
-  sourceNotes: string;
-})[] = validatePoems(rawPoems);
+const poems: typeof rawPoems = validatePoems(rawPoems);
 
 export const isLocalReview = cache(async () => {
   if (
@@ -53,7 +56,7 @@ export const getVisiblePoems = cache(async (): Promise<PublicPoem[]> => {
       (poem) =>
         isPublished(poem) ||
         (review &&
-        poem.status !== "archived" &&
+          poem.status !== "archived" &&
           poem.poemLines.some((line) => line.trim())),
     )
     .map(publicPoem);

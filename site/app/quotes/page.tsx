@@ -45,7 +45,11 @@ export default async function QuotesPage() {
               name: quote.title,
               text: quote.text,
               url: absoluteUrl(`/quotes#${quote.slug}`),
-              creator: { "@type": "Person", name: "Chad Thompson" },
+              creator: {
+                "@type": "Person",
+                name: "Chad T.",
+                url: absoluteUrl("/author/chad-t"),
+              },
             })),
           }}
         />

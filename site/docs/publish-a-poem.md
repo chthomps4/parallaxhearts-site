@@ -1,10 +1,12 @@
 # Publish a poem
 
+**December 9 edition.** The [Crown archive release](releases/2026-12-09-crown-archive.md) documents the 141-poem catalog, reviewed import and weekly Facebook workflow. Record the public author `Chad T.`, collection memberships and an evidence object with `basis`, `source` and the UTF-8 body hash. Follow the weekly workflow for previously published social work.
+
 **November 7 release update:** The owner approved the next eighteen poems and twenty fragments, bringing the enabled library to 32 poems and 20 fragments. See the [release record](releases/2026-11-07-crown-batch.md). The fourteen-poem batch described below is the original November 5 approval.
 
 Work in `site/` with Node 24. Adding a poem changes content, not page layouts. The site uses `content/poems.json`; there is no new CMS, subscription service, or account to configure.
 
-## Current approved batch
+## Original November 5 batch
 
 On November 5, 2026, Chad approved the poetry for the site and selected **The Golden Section** as the anchor. All 14 supplied poems are enabled in the release branch. This is content approval, not production-deployment approval. `publishedAt` is currently the approved release-batch date, `2026-11-05`; confirm the actual publication date before deployment if the release happens later. These dates are not claims about when the poems were written.
 
@@ -35,7 +37,7 @@ Duplicate slugs are rejected without changing the file. Fill the new entry in `c
 | `textVerified` | Set `true` only after final text verification and owner approval. |
 | `sourceNotes` | Internal source and approval record. Never rendered or serialized to visitors. |
 
-The anchor is currently `the-golden-section`, selected in the home and collection pages. It has a dedicated feature; adding other poems does not require editing those pages. The archive starts with it because it is first in the content collection.
+The current homepage opens with **One Ticket**. The archive defaults to the latest verified publication date, then title.
 
 ## 2. Preview before approval
 
@@ -68,7 +70,7 @@ The original Crown images shown in chat must be supplied as downloadable files b
 
 ## 4. Approve and enable the content
 
-After explicit owner approval, set `status: "published"`, `textVerified: true`, and the agreed `publishedAt`. Keep a short approval record in `sourceNotes`. The validation command refuses an empty or unverified published poem. An `approved` state alone remains held.
+After checking the authorized edition, set `status: "published"`, `textVerified: true`, and the agreed `publishedAt`. Keep a short approval record in `sourceNotes`. The validation command refuses an empty or unverified published poem. An `approved` state alone remains held.
 
 For approved artwork whose publication date has arrived:
 

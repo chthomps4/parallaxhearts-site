@@ -11,6 +11,7 @@ import "./globals.css";
 import "./audit-fixes.css";
 import "./publication.css";
 import "./reading-extensions.css";
+import "./crown-edition.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -19,9 +20,9 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "The creative home of Chad Thompson. Crown of Phases poetry, original music, visual storytelling, and explorations of pattern and meaning.",
+    "Discover Crown of Phases poetry by Chad T., original Parallax Hearts music, and the stories of What the Town Keeps.",
   applicationName: SITE_NAME,
-  authors: [{ name: "Chad Thompson" }],
+  authors: [{ name: "Chad T.", url: SITE_URL + "/author/chad-t" }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
   keywords: defaultKeywords,

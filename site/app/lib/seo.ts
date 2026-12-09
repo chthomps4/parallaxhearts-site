@@ -42,8 +42,10 @@ export function buildMetadata({
     title,
     description,
     keywords,
+    authors: [{ name: "Chad T.", url: absoluteUrl("/author/chad-t") }],
     alternates: {
       canonical: url,
+      types: { "application/rss+xml": absoluteUrl("/poetry/feed.xml") },
     },
     openGraph: {
       title,
@@ -210,5 +212,23 @@ export function musicAlbumSchema(
         name: "What the Town Keeps",
       },
     })),
+  };
+}
+
+export const crownFacebook = "https://www.facebook.com/Crownofphases/";
+export function authorEntity() {
+  return {
+    "@type": "Person",
+    "@id": absoluteUrl("/author/chad-t") + "#person",
+    name: "Chad T.",
+    url: absoluteUrl("/author/chad-t"),
+  };
+}
+export function publisherEntity() {
+  return {
+    "@type": "Organization",
+    "@id": absoluteUrl("/") + "#publisher",
+    name: SITE_NAME,
+    url: absoluteUrl("/"),
   };
 }

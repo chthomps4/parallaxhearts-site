@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
-import { buildMetadata, absoluteUrl, breadcrumbSchema } from "../lib/seo";
+import { buildMetadata, breadcrumbSchema } from "../lib/seo";
 import JsonLd from "../components/JsonLd";
-export const metadata: Metadata = buildMetadata({
-  title: "About | Parallax Hearts",
+export const metadata = buildMetadata({
+  title: "About Parallax Hearts and Crown of Phases",
   description:
-    "Parallax Hearts is Chad Thompson’s creative home for poetry, music, original writing, visual storytelling, and explorations of pattern and meaning.",
+    "Discover the poetry of Chad T., the original music of Parallax Hearts, and the world of What the Town Keeps.",
   path: "/about",
 });
 export default function AboutLayout({
@@ -15,18 +14,10 @@ export default function AboutLayout({
   return (
     <>
       <JsonLd
-        data={[
-          {
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: "Chad Thompson",
-            url: absoluteUrl("/about"),
-          },
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "About", path: "/about" },
-          ]),
-        ]}
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
       />
       {children}
     </>

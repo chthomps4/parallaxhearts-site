@@ -1,90 +1,58 @@
-import Image from "next/image";
 import Link from "next/link";
-import Arrow from "../components/Arrow";
-
-export default function AboutPage() {
+export default function About() {
   return (
-    <main className="publication-page">
-      <header className="editorial-container archive-intro">
-        <p className="editorial-label">About Parallax Hearts</p>
-        <h1>
-          One imagination.
-          <br />
-          <em>Many forms.</em>
-        </h1>
-        <p className="hero-deck">
-          The creative home of Chad Thompson: poetry, music, writing, and visual
-          storytelling.
-        </p>
-      </header>
-      <section className="editorial-container contact-layout">
-        <div>
-          <p className="editorial-copy">
-            Parallax Hearts brings original work together across disciplines. A
-            poem can begin with an ordinary moment. A song can lead into a
-            story. A geometric pattern can become a way of asking a different
-            question.
+    <main className="crown-edition">
+      <div className="edition-container">
+        <header className="edition-intro">
+          <p className="eyeline">About Parallax Hearts</p>
+          <h1>
+            Poetry, music,
+            <br />
+            <em>and the town.</em>
+          </h1>
+          <p>
+            Parallax Hearts is the home of an original music project and a
+            growing body of writing by{" "}
+            <Link href="/author/chad-t">Chad T.</Link>
           </p>
-          <p className="editorial-copy">
-            <em>Crown of Phases</em> is the featured poetry collection,
-            exploring lunar imagery, inner sovereignty, and the patterns we
-            notice in human experience. Astrology and other symbolic references
-            are creative language, not predictions or claims of scientific
-            authority.
-          </p>
-          <p className="editorial-copy">
-            The music and story world of <em>What the Town Keeps</em> remain
-            part of that larger home: an album, a visual novel, and a companion
-            book in development, all connected to the fictional town of Vallen.
-          </p>
-          <div className="editorial-actions">
-            <Link className="text-link" href="/crown-of-phases">
-              Crown of Phases <Arrow />
+        </header>
+        <div className="about-body">
+          <section>
+            <h2>Crown of Phases</h2>
+            <p>
+              Chad T. is the poet and creator of Crown of Phases. The work
+              follows feminine autonomy, desire, friendship, and grief through
+              ordinary life. Each published poem has its own reading page.
+            </p>
+            <Link href="/poetry">Read the poetry archive →</Link>
+          </section>
+          <section>
+            <h2>Parallax Hearts</h2>
+            <p>
+              Original music has its own place here. In{" "}
+              <em>The Things We Choose</em>, four Parallax Hearts instrumentals
+              accompany eight poems. The recordings can be heard alongside the
+              published readings.
+            </p>
+            <Link href="/collections/the-things-we-choose">
+              Explore the collection →
             </Link>
-            <Link className="text-link" href="/music">
-              The music <Arrow />
-            </Link>
-          </div>
-        </div>
-        <Image
-          src="/images/field-notes.jpg"
-          alt="Papers, a cup, and writing materials in the atmospheric world of What the Town Keeps."
-          width={1536}
-          height={1024}
-          sizes="(max-width: 800px) 90vw, 45vw"
-        />
-      </section>
-      <section className="parchment-band">
-        <div className="editorial-container">
-          <p className="editorial-label">Find your way in</p>
-          <h2>Follow what catches your attention.</h2>
-          <div className="prose-columns">
-            <div>
-              <h3>Poems &amp; patterns</h3>
-              <p>
-                Explore Crown of Phases, the poetry archive, and an introduction
-                to sacred geometry.
-              </p>
-              <Link className="text-link" href="/poetry">
-                Explore the poetry <Arrow />
-              </Link>
+          </section>
+          <section>
+            <h2>What the Town Keeps</h2>
+            <p>
+              The album opens onto Vallen, a fictional town of old houses, rail
+              lines, and rain. Visit the track guide, follow the visual novel,
+              or browse the companion book.
+            </p>
+            <div className="edition-actions">
+              <Link href="/music">Listen →</Link>
+              <Link href="/project">Enter Vallen →</Link>
+              <Link href="/book">The book →</Link>
             </div>
-            <div>
-              <h3>Music &amp; story worlds</h3>
-              <p>
-                Listen to the music, enter Vallen, or start with the first page
-                of the visual novel.
-              </p>
-              <Link
-                className="text-link"
-                href="/graphic-novel/chapter-one/page-001"
-              >
-                Start reading <Arrow />
-              </Link>
-            </div>
-          </div>
+          </section>
         </div>
-      </section>
+      </div>
     </main>
   );
 }
