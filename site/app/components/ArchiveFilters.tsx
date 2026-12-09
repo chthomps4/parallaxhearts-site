@@ -80,8 +80,9 @@ export default function ArchiveFilters({ values, choices }: Props) {
       </label>
       {choices.map((c) => (
         <label key={c.name} htmlFor={"poetry-" + c.name}>
-          {c.label}
+          <span id={"poetry-label-" + c.name}>{c.label}</span>
           <select
+            aria-labelledby={"poetry-label-" + c.name}
             id={"poetry-" + c.name}
             name={c.name}
             defaultValue={values[c.name]}
