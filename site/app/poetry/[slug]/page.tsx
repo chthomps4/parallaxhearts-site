@@ -1,162 +1,223 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import {
   getVisiblePoem,
   getVisiblePoems,
   isLocalReview,
 } from "../../lib/poetry";
-import { absoluteUrl, buildMetadata, SITE_NAME } from "../../lib/seo";
+import {
+  absoluteUrl,
+  authorEntity,
+  publisherEntity,
+  breadcrumbSchema,
+  buildMetadata,
+} from "../../lib/seo";
+import { collectionHref } from "../../lib/collections";
 import JsonLd from "../../components/JsonLd";
-import SharePoem from "../../components/SharePoem";
 import ReviewNote from "../../components/ReviewNote";
-import Arrow from "../../components/Arrow";
-import { getVisibleQuotes } from "../../lib/quotes";
+import SharePoem from "../../components/SharePoem";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const poem = await getVisiblePoem((await params).slug);
-  if (!poem)
-    return {
-      title: "Poem not found | Parallax Hearts",
-      robots: { index: false, follow: false },
-    };
-  const review = await isLocalReview();
+  const p = await getVisiblePoem((await params).slug);
+  if (!p) notFound();
   return {
     ...buildMetadata({
-      title: `${poem.title} | Crown of Phases`,
-      description: poem.summary,
-      path: `/poetry/${poem.slug}`,
-      image: poem.shareImage || `/poetry/${poem.slug}/opengraph-image`,
+      title: p.title + " — Chad T. | Crown of Phases",
+      description: p.summary,
+      path: "/poetry/" + p.slug,
+      image: p.shareImage || "/poetry/" + p.slug + "/opengraph-image",
       type: "article",
     }),
-    ...(review && { robots: { index: false, follow: false } }),
+    ...((await isLocalReview()) && { robots: { index: false, follow: false } }),
   };
 }
 export default async function PoemPage({ params }: Props) {
-  const poem = await getVisiblePoem((await params).slug);
-  if (!poem) notFound();
+  const p = await getVisiblePoem((await params).slug);
+  if (!p) notFound();
   const review = await isLocalReview();
-  const relatedQuotes = (await getVisibleQuotes())
-    .filter((quote) =>
-      quote.themes.some((theme) => poem.themes.includes(theme)),
+  const all = (await getVisiblePoems()).toSorted((a, b) =>
+    a.title.localeCompare(b.title, "en"),
+  );
+  const i = all.findIndex((x) => x.slug === p.slug);
+  const related = all
+    .filter(
+      (x) =>
+        x.slug !== p.slug &&
+        (x.collections.some(
+          (c) => c !== "Crown of Phases" && p.collections.includes(c),
+        ) ||
+          x.themes.some((t) => p.themes.includes(t))),
     )
-    .slice(0, 1);
-  const others = (await getVisiblePoems())
-    .filter((item) => item.slug !== poem.slug)
-    .slice(0, 2);
-  const stanzas: string[][] = [[]];
-  for (const line of poem.poemLines) {
-    if (line === "") stanzas.push([]);
-    else stanzas[stanzas.length - 1].push(line);
-  }
+    .slice(0, 3);
+  const url = absoluteUrl("/poetry/" + p.slug);
+  const groups: { line: string; index: number }[][] = [[]];
+  p.poemLines.forEach((line, index) => {
+    if (line === "") groups.push([]);
+    else groups[groups.length - 1].push({ line, index });
+  });
+  const firstFb = p.facebook[0];
+  const dateLabel =
+    firstFb && firstFb.date === p.displayDate
+      ? "Facebook edition"
+      : "Website edition";
   return (
-    <main className="publication-page poem-detail">
+    <main className="crown-edition reader-edition">
       <ReviewNote />
       {!review && (
         <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "CreativeWork",
-            "@id": absoluteUrl(`/poetry/${poem.slug}`),
-            name: poem.title,
-            description: poem.summary,
-            url: absoluteUrl(`/poetry/${poem.slug}`),
-            genre: "Poetry",
-            text: poem.poemLines.join("\n"),
-            datePublished: poem.publishedAt,
-            creator: { "@type": "Person", name: "Chad Thompson" },
-            publisher: { "@type": "Organization", name: SITE_NAME },
-            isPartOf: {
-              "@type": "CreativeWorkSeries",
-              name: poem.collection,
-              url: absoluteUrl("/crown-of-phases"),
+          data={[
+            {
+              "@context": "https://schema.org",
+              "@type": "CreativeWork",
+              "@id": url,
+              name: p.title,
+              url,
+              identifier: p.slug,
+              author: authorEntity(),
+              creator: authorEntity(),
+              publisher: publisherEntity(),
+              inLanguage: "en",
+              genre: p.form,
+              text: p.poemLines.join("\n"),
+              description: p.summary,
+              copyrightHolder: authorEntity(),
+              ...(p.displayDate && { datePublished: p.displayDate }),
+              image: absoluteUrl(
+                p.shareImage || "/poetry/" + p.slug + "/opengraph-image",
+              ),
+              isPartOf: p.collections.map((c) => ({
+                "@type": "CreativeWorkSeries",
+                name: c,
+                url: absoluteUrl(collectionHref(c)),
+              })),
             },
-          }}
+            breadcrumbSchema([
+              { name: "Poetry", path: "/poetry" },
+              { name: p.title, path: "/poetry/" + p.slug },
+            ]),
+          ]}
         />
       )}
-      <div className="editorial-container poem-breadcrumb">
-        <Link href="/poetry">Poetry</Link>
+      <div className="edition-container reading-breadcrumb">
+        <Link href="/poetry">Poetry archive</Link>
         <span aria-hidden="true">/</span>
-        <Link href="/crown-of-phases">{poem.collection}</Link>
+        <Link href={collectionHref(p.collection)}>{p.collection}</Link>
       </div>
-      <article className="poem-paper">
+      <article className="reading-sheet">
         <header>
-          <p className="editorial-label">{poem.collection}</p>
-          <h1>{poem.title}</h1>
-          <p className="poem-byline">A poem by Chad Thompson</p>
+          <p className="eyeline">{p.form} · Crown of Phases</p>
+          <h1>{p.title}</h1>
+          <p className="poem-byline">
+            By <Link href="/author/chad-t">{p.author}</Link>
+          </p>
         </header>
         <div className="poem-text">
-          {stanzas
-            .filter((stanza) => stanza.length)
-            .map((stanza, index) => (
-              <p className="poem-stanza" key={index}>
-                {stanza.join("\n")}
-              </p>
-            ))}
+          {groups.map((group, j) => (
+            <p className="poem-stanza" key={j}>
+              {group.map(({ line, index }, n) => (
+                <Fragment key={index}>
+                  {n > 0 && "\n"}
+                  {p.italicLines.includes(index) ? <em>{line}</em> : line}
+                </Fragment>
+              ))}
+            </p>
+          ))}
         </div>
-        <footer className="poem-colophon">
-          <p>{poem.themes.join(" · ")}</p>
-          {poem.publishedAt && (
-            <time dateTime={poem.publishedAt}>
-              {new Date(`${poem.publishedAt}T12:00:00Z`).toLocaleDateString(
-                "en-US",
-                {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
+        <footer className="reader-colophon">
+          <p>© Chad T. · All rights reserved.</p>
+          {p.displayDate && (
+            <p>
+              {dateLabel} ·{" "}
+              <time dateTime={p.displayDate}>
+                {new Intl.DateTimeFormat("en-US", {
+                  dateStyle: "long",
                   timeZone: "UTC",
-                },
-              )}
-            </time>
+                }).format(new Date(p.displayDate + "T12:00:00Z"))}
+              </time>
+            </p>
           )}
-        </footer>
-      </article>
-      <div className="editorial-container poem-afterword">
-        <SharePoem
-          title={poem.title}
-          url={absoluteUrl(`/poetry/${poem.slug}`)}
-          localReview={review}
-        />
-        {poem.heroImage && (
-          <figure className="poem-original">
-            <Image
-              src={poem.heroImage}
-              width={poem.imageWidth || 1125}
-              height={poem.imageHeight || 1406}
-              alt={poem.imageAlt}
-              sizes="(max-width: 700px) 90vw, 600px"
-            />
-            <figcaption>The visual edition of {poem.title}.</figcaption>
-          </figure>
-        )}
-        {others.length > 0 && (
-          <nav className="related-poems" aria-label="More poetry">
-            <h2>Stay a little longer.</h2>
-            {others.map((item) => (
-              <Link
-                className="text-link"
-                key={item.slug}
-                href={`/poetry/${item.slug}`}
-              >
-                {item.title} <Arrow />
+          <div className="edition-actions">
+            {p.collections.map((c) => (
+              <Link key={c} href={collectionHref(c)}>
+                {c}
               </Link>
             ))}
-          </nav>
+          </div>
+        </footer>
+      </article>
+      <div className="reader-notes">
+        <SharePoem title={p.title} url={url} localReview={review} />
+        {p.editionNote && <p>{p.editionNote}</p>}
+        {p.facebook.some((f) => f.url) && (
+          <details>
+            <summary>
+              Facebook publication{p.facebook.length > 1 ? "s" : ""}
+            </summary>
+            <ul>
+              {p.facebook.map(
+                (f) =>
+                  f.url && (
+                    <li key={f.url}>
+                      <a href={f.url}>
+                        {f.channel} · {f.date} ↗
+                      </a>
+                    </li>
+                  ),
+              )}
+            </ul>
+          </details>
         )}
-        {relatedQuotes.map((quote) => (
-          <aside className="related-fragment" key={quote.id}>
-            <h2>A related fragment.</h2>
-            <blockquote>
-              <p>{quote.text}</p>
-            </blockquote>
-            <Link className="text-link" href={`/quotes#${quote.slug}`}>
-              {quote.title} <Arrow />
+        {p.music.length > 0 && (
+          <section>
+            <h2>Companion music</h2>
+            {p.music.map((t) => (
+              <p key={t.url}>
+                <a href={t.url}>{t.title} ↗</a> · Original music by {t.credit}
+              </p>
+            ))}
+          </section>
+        )}
+        {p.heroImage && (
+          <details>
+            <summary>View the original artwork</summary>
+            <Image
+              src={p.heroImage}
+              width={p.imageWidth || 864}
+              height={p.imageHeight || 1080}
+              alt={p.imageAlt}
+              sizes="(max-width: 700px) 88vw, 540px"
+            />
+          </details>
+        )}
+        <nav className="page-turn" aria-label="Poems in alphabetical order">
+          {all[i - 1] && (
+            <Link href={"/poetry/" + all[i - 1].slug}>
+              ← Previous poem · {all[i - 1].title}
             </Link>
-          </aside>
-        ))}
+          )}
+          {all[i + 1] && (
+            <Link href={"/poetry/" + all[i + 1].slug}>
+              Next poem · {all[i + 1].title} →
+            </Link>
+          )}
+        </nav>
+        {related.length > 0 && (
+          <section>
+            <h2>Related poems</h2>
+            <ul>
+              {related.map((x) => (
+                <li key={x.slug}>
+                  <Link href={"/poetry/" + x.slug}>{x.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </main>
   );

@@ -6,7 +6,7 @@ import Arrow from "../components/Arrow";
 export const metadata: Metadata = buildMetadata({
   title: "Contact | Parallax Hearts",
   description:
-    "Contact Chad Thompson about Parallax Hearts poetry, music, writing, or visual work, and find the project’s existing social links.",
+    "Contact Chad T. about Parallax Hearts poetry, music, writing, or visual work, and find the project’s existing social links.",
   path: "/contact",
 });
 const links = [

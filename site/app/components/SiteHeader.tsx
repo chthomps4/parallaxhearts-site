@@ -11,7 +11,7 @@ function HeaderNavigation({ pathname }: { pathname: string }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const activePath = /^(\/graphic-novel|\/book|\/story)/.test(pathname)
-    ? "/project"
+    ? "/other-work"
     : pathname;
   useEffect(() => {
     if (open) firstLinkRef.current?.focus();

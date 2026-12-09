@@ -19,7 +19,9 @@
     "poetry:validate": "node tools/validate-poetry.mjs",
     "new-poem": "node tools/new-poem.mjs",
     "preview:poetry": "node tools/poetry-preview.mjs",
-    "poetry:art": "node tools/poetry-art.mjs"
+    "poetry:art": "node tools/poetry-art.mjs",
+    "poetry:import": "node tools/import-published-poems.mjs",
+    "poetry:reconcile": "python3 tools/reconcile-facebook.py"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",
@@ -43,7 +45,7 @@
   },
   "overrides": {
     "postcss": "8.5.26",
-    "glob": "14.0.3",
-    "minimatch": "11.0.4"
+    "glob": "14.0.9",
+    "minimatch": "11.0.12"
   }
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CompanionScores from "../components/CompanionScores";
 import Link from "next/link";
 import type { Metadata } from "next";
 import JsonLd from "../components/JsonLd";
@@ -112,7 +113,11 @@ export default function MusicPage() {
             </p>
           </div>
         </details>
+        <CompanionScores />
         <div className="archive-crosslinks">
+          <Link className="text-link" href="/collections/the-things-we-choose">
+            The Things We Choose <Arrow />
+          </Link>
           <Link className="text-link" href="/project">
             The Vallen story archive <Arrow />
           </Link>

@@ -7,7 +7,7 @@ export default function SiteFooter() {
     <footer className="publication-footer">
       <div className="editorial-container">
         <div className="footer-invitation">
-          <p>A different way of seeing.</p>
+          <p>Write to Chad T.</p>
           <Link className="text-link" href="/contact">
             Send a note <Arrow />
           </Link>
@@ -18,7 +18,7 @@ export default function SiteFooter() {
               Parallax Hearts
             </Link>
             <p>
-              Poetry, music, stories
+              Crown of Phases poetry, music
               <br />
               and visual work.
             </p>

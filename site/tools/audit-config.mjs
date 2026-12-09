@@ -6,12 +6,21 @@ const poems = validatePoems(
     readFileSync(new URL("../content/poems.json", import.meta.url), "utf8"),
   ),
 );
-const quotes = validateQuotes(JSON.parse(readFileSync(new URL("../content/quotes.json", import.meta.url), "utf8")));
+const quotes = validateQuotes(
+  JSON.parse(
+    readFileSync(new URL("../content/quotes.json", import.meta.url), "utf8"),
+  ),
+);
 
 export const auditRoutes = [
   ["home", "/"],
   ["crown", "/crown-of-phases"],
   ["poetry", "/poetry"],
+  ["author", "/author/chad-t"],
+  ["collections", "/collections"],
+  ["scores", "/collections/the-things-we-choose"],
+  ["one-ticket", "/poetry/one-ticket"],
+  ["other-work", "/other-work"],
   ["geometry", "/sacred-geometry"],
   ["energy", "/energy-healing"],
   ["book", "/book"],
@@ -51,5 +60,7 @@ export const lighthouseRoutes = [
   ["project", "/project"],
   ["support", "/support"],
   ["contact", "/contact"],
-  ...(quotes.some((quote) => isPublished(quote)) ? [["quotes", "/quotes"]] : []),
+  ...(quotes.some((quote) => isPublished(quote))
+    ? [["quotes", "/quotes"]]
+    : []),
 ];

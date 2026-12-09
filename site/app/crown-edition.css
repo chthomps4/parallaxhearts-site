@@ -1,0 +1,517 @@
+/* Crown's print palette is scoped to literary pages. */
+.crown-edition {
+  --sheet: #f6f0e5;
+  --type: #302a25;
+  --sub: #67594e;
+  --copper: #855235;
+  --rule: #cfc0a9;
+  background: var(--sheet);
+  color: var(--type);
+  font-family: Georgia, serif;
+  padding-bottom: clamp(3rem, 7vw, 7rem);
+}
+.edition-container {
+  width: min(1180px, calc(100% - clamp(2.3rem, 10vw, 10rem)));
+  margin-inline: auto;
+}
+.crown-edition a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+.crown-edition a:hover {
+  color: var(--copper);
+}
+.crown-edition :focus-visible {
+  outline: 3px solid #975c38;
+  outline-offset: 4px;
+}
+.crown-edition h1,
+.crown-edition h2,
+.crown-edition h3 {
+  font-family: var(--display-font);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: inherit;
+  text-wrap: balance;
+}
+.crown-edition h2 {
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  margin: 0;
+}
+.crown-edition h3 {
+  font-size: clamp(1.65rem, 2.3vw, 2.25rem);
+  margin: 0;
+}
+.crown-edition .eyeline,
+.credit,
+.archive-status,
+.cover-plate figcaption,
+.reader-colophon,
+.reading-breadcrumb,
+.card-read,
+.archive-controls label,
+.archive-controls button,
+.edition-actions,
+.section-top > a,
+.score-section > .eyeline {
+  font-family: Arial, sans-serif;
+}
+.crown-edition .eyeline,
+.score-section > .eyeline {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--copper);
+  line-height: 1.55;
+}
+.crown-edition .edition-actions,
+.edition-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.65rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+.crown-edition .ink-button {
+  display: inline-flex;
+  gap: 1.2rem;
+  align-items: center;
+  padding: 0.78rem 1.2rem;
+  background: var(--type);
+  color: var(--sheet);
+  text-decoration: none;
+  border: 1px solid var(--type);
+  border-radius: 0;
+}
+.crown-edition .ink-button:hover {
+  background: #514133;
+  color: white;
+}
+.cover-grid {
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 7rem);
+  padding: clamp(2.5rem, 5.5vw, 5.5rem) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.cover-copy h1 {
+  font-size: clamp(5.2rem, 9.9vw, 9.1rem);
+  font-weight: 400;
+  line-height: 0.79;
+  letter-spacing: -0.065em;
+  margin: 0.26em 0 0.28em;
+}
+.cover-copy h1 em,
+.edition-intro h1 em {
+  font-weight: 400;
+  color: var(--copper);
+}
+.cover-excerpt {
+  margin: clamp(1.8rem, 3vw, 3rem) 0 1.55rem;
+  padding-left: 1.15rem;
+  border-left: 2px solid #ab7954;
+}
+.cover-excerpt blockquote {
+  font-family: var(--display-font);
+  font-weight: 600;
+  font-size: clamp(1.32rem, 2.15vw, 1.78rem);
+  line-height: 1.15;
+  white-space: pre-line;
+  margin: 0;
+}
+.cover-excerpt p {
+  font-size: 0.92rem;
+  margin: 0.55rem 0 0;
+  color: var(--sub);
+}
+.cover-plate {
+  margin: 0;
+  align-self: center;
+}
+.cover-plate img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #1f1d21;
+}
+.cover-plate figcaption {
+  display: flex;
+  gap: 0.55em;
+  justify-content: flex-end;
+  font-size: 0.72rem;
+  color: var(--sub);
+  margin-top: 0.55rem;
+  letter-spacing: 0.09em;
+}
+.edition-section {
+  padding: clamp(2.5rem, 5vw, 4.75rem) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.section-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.8rem;
+}
+.section-top > a {
+  font-size: 0.9rem;
+}
+.collection-links,
+.crown-edition .poem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8rem;
+}
+.collection-links article,
+.crown-edition .poem-card {
+  min-width: 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--type);
+  box-shadow: none;
+  padding: 1.25rem 0.25rem 0.75rem 0;
+}
+.collection-links h3 a,
+.collection-links h2 a,
+.crown-edition .poem-card h3 a {
+  text-decoration: none;
+}
+.collection-links h3 span {
+  display: inline-flex;
+  margin-left: 0.48em;
+  vertical-align: middle;
+  color: var(--copper);
+}
+.collection-links p,
+.about-body p,
+.paired-features p,
+.author-band p,
+.edition-intro > p:not(.eyeline),
+.score-section > p {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  max-width: 57ch;
+}
+.collection-links p {
+  color: var(--sub);
+  margin: 0.7rem 0;
+}
+.crown-edition .poem-grid {
+  row-gap: 1.5rem;
+}
+.crown-edition .poem-card .eyeline {
+  margin: 0 0 0.75rem;
+}
+.crown-edition .poem-card .poem-excerpt {
+  font:
+    1.07rem/1.55 Georgia,
+    serif;
+  white-space: pre-line;
+  color: var(--sub);
+  margin: 0.8rem 0;
+}
+.crown-edition .poem-card .card-read {
+  display: inline-block;
+  margin: 0.35rem 0;
+  font-size: 0.8rem;
+  color: var(--copper);
+}
+.ink-band {
+  background: #282925;
+  color: #f6eddd;
+}
+.ink-band .eyeline {
+  color: #e0b997;
+}
+.ink-band a:hover {
+  color: #eed0ac;
+}
+.paired-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+}
+.paired-features a + a {
+  margin-left: 1rem;
+}
+.author-band {
+  padding-top: clamp(2.5rem, 5vw, 5rem);
+}
+.edition-intro {
+  padding: clamp(2.8rem, 6vw, 6rem) 0 2.6rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2rem;
+}
+.edition-intro h1,
+.reading-sheet h1 {
+  font-size: clamp(3.4rem, 7vw, 7rem);
+  line-height: 0.96;
+  margin: 0.2em 0;
+}
+.edition-intro > p:not(.eyeline) {
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+}
+.author-index {
+  columns: 3;
+  column-gap: 2.2rem;
+  padding-left: 1.2rem;
+  line-height: 1.5;
+}
+.author-index li {
+  break-inside: avoid;
+  padding: 0.32rem 0;
+}
+.reading-list,
+.score-list {
+  padding-left: 1.4rem;
+}
+.reading-list li,
+.score-list li {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.9rem 0.35rem;
+}
+.reading-list li > a {
+  font-size: 1.24rem;
+}
+.reading-list li > span {
+  display: block;
+  color: var(--sub);
+  margin-top: 0.3rem;
+}
+.reading-note,
+.score-section {
+  margin-top: 2.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+.score-list li p {
+  margin: 0.3rem 0;
+}
+.score-section h2 {
+  font-family: var(--display-font);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+}
+.archive-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: 0.85rem;
+  align-items: end;
+}
+.archive-controls label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--sub);
+  font-size: 0.83rem;
+}
+.archive-controls .search-field {
+  grid-column: 1/-1;
+}
+.archive-controls input,
+.archive-controls select,
+.archive-controls button,
+.reader-notes button {
+  border: 1px solid #a3937f;
+  padding: 0.7rem 0.8rem;
+  background: #fffbf3;
+  color: var(--type);
+  border-radius: 0;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.archive-controls button,
+.reader-notes button {
+  cursor: pointer;
+}
+.archive-controls input,
+.archive-controls select {
+  width: 100%;
+}
+.archive-status,
+.page-turn,
+.theme-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.archive-status {
+  margin: 1.2rem 0;
+  color: var(--sub);
+  font-size: 0.88rem;
+}
+.page-turn {
+  border-top: 1px solid var(--rule);
+  margin-top: 2rem;
+  padding: 1.1rem 0;
+}
+.theme-links {
+  justify-content: flex-start;
+  gap: 0.7rem 1.25rem;
+  margin-top: 1.2rem;
+}
+.fragment-pull {
+  border-left: 2px solid var(--rule);
+  padding-left: 1.2rem;
+  margin: 2rem 0;
+  font: italic 1.55rem/1.4 var(--display-font);
+}
+.fragment-pull footer {
+  font:
+    normal 0.85rem/1.5 Arial,
+    sans-serif;
+  margin-top: 0.75rem;
+}
+.reading-breadcrumb {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding: 1.5rem 0;
+  font-size: 0.85rem;
+}
+.reading-sheet,
+.reader-notes {
+  width: min(700px, calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+.reading-sheet {
+  padding: 2rem 0;
+}
+.reading-sheet header {
+  border-top: 2px solid var(--type);
+  border-bottom: 1px solid var(--rule);
+  padding: 1.5rem 0;
+}
+.reading-sheet h1 {
+  font-size: clamp(3.1rem, 6.4vw, 5.6rem);
+}
+.reading-sheet .poem-byline {
+  color: var(--sub);
+  font:
+    1rem/1.5 Georgia,
+    serif;
+  margin: 0.8rem 0 0;
+}
+.reading-sheet .poem-text {
+  max-width: none;
+  font:
+    1.19rem/1.62 Georgia,
+    serif;
+  color: var(--type);
+  padding: 0;
+  margin: 2.2rem 0;
+  overflow-wrap: anywhere;
+}
+.reading-sheet .poem-stanza {
+  white-space: pre-wrap;
+  font: inherit;
+  line-height: inherit;
+  margin: 0 0 1.25em;
+  color: inherit;
+}
+.reader-colophon {
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+  color: var(--sub);
+  padding: 0.75rem 0;
+}
+.reader-notes details,
+.reader-notes > section,
+.about-body section {
+  border-top: 1px solid var(--rule);
+  padding: 1.45rem 0;
+}
+.reader-notes summary {
+  cursor: pointer;
+}
+.reader-notes img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 1rem;
+}
+.reader-notes .share-poem {
+  color: var(--type);
+  margin: 0;
+}
+.reader-notes .share-poem [role="status"] {
+  color: var(--sub);
+}
+.reader-notes ul {
+  line-height: 1.8;
+}
+.publication-footer .footer-invitation p {
+  font-family: var(--display-font);
+}
+.site-nav-link {
+  font-size: clamp(0.98rem, 1.25vw, 1.22rem);
+}
+@media (max-width: 760px) {
+  .cover-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .cover-plate {
+    max-width: 32rem;
+  }
+  .cover-plate img {
+    aspect-ratio: 1.8;
+    object-fit: cover;
+    object-position: center 47%;
+  }
+  .collection-links,
+  .crown-edition .poem-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .archive-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .archive-controls button {
+    justify-self: start;
+  }
+  .author-index {
+    columns: 2;
+  }
+  .paired-features {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .collection-links,
+  .crown-edition .poem-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .cover-copy h1 {
+    font-size: clamp(4.8rem, 19vw, 6.2rem);
+  }
+  .author-index {
+    columns: 1;
+  }
+  .reading-sheet .poem-text {
+    font-size: 1.1rem;
+  }
+  .edition-actions {
+    gap: 0.75rem 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crown-edition * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

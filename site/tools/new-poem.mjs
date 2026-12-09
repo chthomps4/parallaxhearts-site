@@ -13,6 +13,9 @@ if (poems.some((poem) => poem.slug === slug))
   throw new Error("That slug already exists. No file was changed.");
 poems.push({
   slug,
+  author: "Chad T.",
+  collections: ["Crown of Phases"],
+  facebook: [],
   title: words.join(" "),
   poemLines: [],
   summary: "Replace with an approved, factual summary.",

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { collections } from "./lib/collections";
 import { SITE_URL } from "./lib/seo";
 import { getLiveNovelPages } from "./lib/novel/chapter-one";
 import { getPublishedPoems } from "./lib/poetry";
@@ -9,19 +10,19 @@ const staticRoutes = [
     path: "/",
     priority: 1,
     changeFrequency: "weekly" as const,
-    contentDate: "2026-08-15",
+    contentDate: "2026-12-09",
   },
   {
     path: "/crown-of-phases",
     priority: 0.95,
     changeFrequency: "weekly" as const,
-    contentDate: "2026-11-05",
+    contentDate: "2026-12-09",
   },
   {
     path: "/poetry",
     priority: 0.95,
     changeFrequency: "weekly" as const,
-    contentDate: "2026-11-05",
+    contentDate: "2026-12-09",
   },
   {
     path: "/sacred-geometry",
@@ -39,7 +40,7 @@ const staticRoutes = [
     path: "/music",
     priority: 0.92,
     changeFrequency: "weekly" as const,
-    contentDate: "2026-07-18",
+    contentDate: "2026-12-09",
   },
   {
     path: "/book",
@@ -87,13 +88,13 @@ const staticRoutes = [
     path: "/about",
     priority: 0.65,
     changeFrequency: "monthly" as const,
-    contentDate: "2026-07-18",
+    contentDate: "2026-12-09",
   },
   {
     path: "/contact",
     priority: 0.7,
     changeFrequency: "monthly" as const,
-    contentDate: "2026-07-18",
+    contentDate: "2026-12-09",
   },
 ];
 
@@ -108,7 +109,7 @@ function routeEntry({
   path: string;
   priority: number;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
-  lastModified: Date;
+  lastModified?: Date;
 }) {
   return {
     url: new URL(path, SITE_URL).toString(),
@@ -142,7 +143,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: `/poetry/${poem.slug}`,
       priority: 0.85,
       changeFrequency: "monthly",
-      lastModified: new Date(`${poem.publishedAt}T00:00:00Z`),
     }),
   );
   const quotes = getPublishedQuotes();
@@ -161,5 +161,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
         }),
       ]
     : [];
-  return [...corePages, ...chapterPages, ...poetryPages, ...quotePages];
+  const literaryRoutes = [
+    "/author/chad-t",
+    "/collections",
+    "/other-work",
+    ...collections.map((c) => "/collections/" + c.slug),
+  ];
+  return [
+    ...corePages,
+    ...chapterPages,
+    ...poetryPages,
+    ...quotePages,
+    ...literaryRoutes.map((path) => ({
+      url: new URL(path, SITE_URL).toString(),
+    })),
+  ];
 }

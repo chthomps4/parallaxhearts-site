@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 export const editorialStates = ["draft", "approved", "published", "archived"];
 
 export function validatePoems(poems) {
@@ -67,6 +69,44 @@ export function validatePoems(poems) {
     )
       fail("publishedAt must be null or a real YYYY-MM-DD date");
     if (poem.status === "published") {
+      if (poem.author !== "Chad T.")
+        fail("published poetry requires the approved author");
+      if (!poem.evidence?.source || !poem.evidence?.basis)
+        fail("document the publication evidence");
+      if (
+        poem.evidence.bodySha256 !==
+        createHash("sha256").update(poem.poemLines.join("\n")).digest("hex")
+      )
+        fail("approved poem text differs from the recorded edition");
+      if (
+        !Array.isArray(poem.collections) ||
+        !poem.collections.includes(poem.collection)
+      )
+        fail("missing primary collection");
+      for (const item of poem.facebook ?? []) {
+        if (
+          !/^\d{4}-\d{2}-\d{2}$/.test(item.date) ||
+          !Number.isFinite(Date.parse(item.date)) ||
+          new Date(item.date).toISOString().slice(0, 10) !== item.date
+        )
+          fail("invalid Facebook publication date");
+        if (item.url && !/^https:\/\/(www\.)?facebook\.com\//.test(item.url))
+          fail("invalid Facebook source");
+      }
+      for (const item of poem.music ?? []) {
+        if (
+          !item.title ||
+          item.credit !== "Parallax Hearts" ||
+          !/^https:\/\//.test(item.url)
+        )
+          fail("invalid companion recording");
+      }
+      if (
+        (poem.italicLines ?? []).some(
+          (i) => !Number.isInteger(i) || i < 0 || i >= poem.poemLines.length,
+        )
+      )
+        fail("invalid italic line");
       if (!poem.textVerified)
         fail("canonical text must be verified before publishing");
       if (!poem.poemLines.some((line) => line.trim()))
@@ -78,9 +118,18 @@ export function validatePoems(poems) {
   return poems;
 }
 
-const publicationCalendar = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
+const publicationCalendar = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
 export function isPublished(poem, now = new Date()) {
-  const parts = Object.fromEntries(publicationCalendar.formatToParts(now).map(({ type, value }) => [type, value]));
+  const parts = Object.fromEntries(
+    publicationCalendar
+      .formatToParts(now)
+      .map(({ type, value }) => [type, value]),
+  );
   const today = `${parts.year}-${parts.month}-${parts.day}`;
   return (
     poem.status === "published" &&
@@ -133,5 +182,19 @@ export function publicPoem(poem) {
     imageHeight,
     shareImage,
     featured,
+    author: poem.author || "Chad T.",
+    collections: poem.collections || [collection],
+    displayDate:
+      [publishedAt, ...(poem.facebook || []).map((p) => p.date)]
+        .filter(Boolean)
+        .sort()[0] || null,
+    facebook: (poem.facebook || []).map(({ url, date, channel }) => ({
+      url,
+      date,
+      channel,
+    })),
+    music: poem.music || [],
+    italicLines: poem.italicLines || [],
+    editionNote: poem.editionNote || null,
   };
 }
