@@ -52,7 +52,13 @@ export default function SharePoem({
             Share {kind}
           </button>
         )}
-        <button type="button" onClick={copy}>
+        <button
+          type="button"
+          aria-label={
+            compact && !localReview ? `Copy link to ${title}` : undefined
+          }
+          onClick={copy}
+        >
           {localReview ? "Copy local review link" : "Copy link"}
         </button>
       </div>

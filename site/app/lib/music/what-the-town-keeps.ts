@@ -6,6 +6,7 @@ export type SoundtrackTrack = {
   chapter: string;
   connection: string;
   href: string;
+  listenUrl?: string;
   sourceNote: string;
   status: SoundtrackTrackStatus;
   supportCta: string;
@@ -15,6 +16,7 @@ export const whatTheTownKeepsTracks: SoundtrackTrack[] = [
   {
     slug: "ballast",
     title: "Ballast",
+    listenUrl: "https://open.spotify.com/track/4aTINrhgEA4oBHEqiKTgRR",
     chapter: "Chapter One - Ballast",
     connection:
       "Elias Vale enters Vallen and the first weight of the town settles in.",
@@ -26,6 +28,7 @@ export const whatTheTownKeepsTracks: SoundtrackTrack[] = [
   {
     slug: "boundary-weather",
     title: "Boundary Weather",
+    listenUrl: "https://open.spotify.com/track/5XyiL9bDe6QqqbVeGDkUk9",
     chapter: "Vallen thread",
     connection:
       "Weather, restraint, and the first pressure line between people.",
@@ -37,6 +40,7 @@ export const whatTheTownKeepsTracks: SoundtrackTrack[] = [
   {
     slug: "switch-point",
     title: "Switch Point",
+    listenUrl: "https://open.spotify.com/track/23UJD9ZBW7P099ufQpsUvT",
     chapter: "Threshold thread",
     connection:
       "The moment a practical path becomes a choice with consequences.",
@@ -48,6 +52,7 @@ export const whatTheTownKeepsTracks: SoundtrackTrack[] = [
   {
     slug: "measured-distance",
     title: "Measured Distance",
+    listenUrl: "https://open.spotify.com/track/7wEfaKZ332ctuB9ZoswJFN",
     chapter: "Vallen thread",
     connection:
       "Distance measured in rooms, roads, silences, and what someone cannot say yet.",
@@ -59,6 +64,7 @@ export const whatTheTownKeepsTracks: SoundtrackTrack[] = [
   {
     slug: "measured-motion",
     title: "Measured Motion",
+    listenUrl: "https://open.spotify.com/track/29PgyyLrQ1VqtENkavlPPc",
     chapter: "Mercer Street thread",
     connection:
       "Controlled movement, careful driving, and the cost of staying composed.",
@@ -70,6 +76,7 @@ export const whatTheTownKeepsTracks: SoundtrackTrack[] = [
   {
     slug: "signal-drift",
     title: "Signal Drift",
+    listenUrl: "https://open.spotify.com/track/0etoH0xZQ2ZK9G0WBIgxsZ",
     chapter: "Vallen thread",
     connection:
       "Messages that repeat, fail, or arrive slightly wrong after moving through the town.",
@@ -81,6 +88,7 @@ export const whatTheTownKeepsTracks: SoundtrackTrack[] = [
   {
     slug: "convergent-error",
     title: "Convergent Error",
+    listenUrl: "https://open.spotify.com/track/11FmcUerrSJoPYnAwvW02o",
     chapter: "Vallen thread",
     connection:
       "Two paths appearing to meet while carrying incompatible histories.",
@@ -92,6 +100,7 @@ export const whatTheTownKeepsTracks: SoundtrackTrack[] = [
   {
     slug: "red-signals",
     title: "Red Signals",
+    listenUrl: "https://open.spotify.com/track/2y1TCS67LlqGvDOhQefOwR",
     chapter: "Warning thread",
     connection:
       "Warning, attraction, and the moment a boundary becomes difficult to obey.",
@@ -103,6 +112,7 @@ export const whatTheTownKeepsTracks: SoundtrackTrack[] = [
   {
     slug: "patterns",
     title: "Patterns",
+    listenUrl: "https://open.spotify.com/track/2fcLTD4fCchhA29Vq7UhiO",
     chapter: "Hallway thread",
     connection:
       "Repeated habits, rooms, and signals people mistake for safety.",
@@ -114,6 +124,7 @@ export const whatTheTownKeepsTracks: SoundtrackTrack[] = [
   {
     slug: "what-remains",
     title: "What Remains",
+    listenUrl: "https://open.spotify.com/track/03UTV8LrYFPDUcqaHMapqs",
     chapter: "Closing thread",
     connection:
       "After departure, something in the town still keeps its shape.",
@@ -144,5 +155,6 @@ export function getTrackBySlug(slug: string) {
 }
 
 export function getFeaturedSoundtrackTrack() {
-  return getTrackBySlug("ballast") ?? getPublicSoundtrackTracks()[0];
+  const released = getPublicSoundtrackTracks();
+  return released.find((track) => track.slug === "ballast") ?? released[0];
 }

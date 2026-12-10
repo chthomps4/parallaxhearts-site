@@ -1,7 +1,12 @@
 import Link from "next/link";
 import CollectionLinks from "../components/CollectionLinks";
 import JsonLd from "../components/JsonLd";
-import { absoluteUrl, authorEntity, buildMetadata } from "../lib/seo";
+import {
+  absoluteUrl,
+  authorEntity,
+  buildMetadata,
+  crownFacebook,
+} from "../lib/seo";
 export const metadata = buildMetadata({
   title: "Poetry collections by Chad T. | Crown of Phases",
   description:
@@ -22,12 +27,17 @@ export default function CollectionsPage() {
       />
       <div className="edition-container">
         <header className="edition-intro">
-          <p className="eyeline">Crown of Phases</p>
+          <Link className="eyeline" href="/crown-of-phases">
+            Crown of Phases
+          </Link>
           <h1>The collections</h1>
           <p>
             Poems by <Link href="/author/chad-t">Chad T.</Link>, gathered into
             reading sequences.
           </p>
+          <div className="edition-actions">
+            <a href={crownFacebook}>Crown of Phases on Facebook</a>
+          </div>
         </header>
         <CollectionLinks />
       </div>

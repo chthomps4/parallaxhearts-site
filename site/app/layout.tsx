@@ -12,6 +12,7 @@ import "./audit-fixes.css";
 import "./publication.css";
 import "./reading-extensions.css";
 import "./crown-edition.css";
+import "./masthead.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -51,9 +51,6 @@
 .cover-plate figcaption,
 .reader-colophon,
 .reading-breadcrumb,
-.card-read,
-.archive-controls label,
-.archive-controls button,
 .edition-actions,
 .section-top > a,
 .score-section > .eyeline {
@@ -220,12 +217,6 @@
   color: var(--sub);
   margin: 0.8rem 0;
 }
-.crown-edition .poem-card .card-read {
-  display: inline-block;
-  margin: 0.35rem 0;
-  font-size: 0.8rem;
-  color: var(--copper);
-}
 .ink-band {
   background: #282925;
   color: #f6eddd;
@@ -262,16 +253,6 @@
 .edition-intro > p:not(.eyeline) {
   font-size: clamp(1.1rem, 1.6vw, 1.4rem);
 }
-.author-index {
-  columns: 3;
-  column-gap: 2.2rem;
-  padding-left: 1.2rem;
-  line-height: 1.5;
-}
-.author-index li {
-  break-inside: avoid;
-  padding: 0.32rem 0;
-}
 .reading-list,
 .score-list {
   padding-left: 1.4rem;
@@ -302,24 +283,6 @@
   font-family: var(--display-font);
   font-size: clamp(2.2rem, 4vw, 3.5rem);
 }
-.archive-controls {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
-  gap: 0.85rem;
-  align-items: end;
-}
-.archive-controls label {
-  display: grid;
-  gap: 0.35rem;
-  color: var(--sub);
-  font-size: 0.83rem;
-}
-.archive-controls .search-field {
-  grid-column: 1/-1;
-}
-.archive-controls input,
-.archive-controls select,
-.archive-controls button,
 .reader-notes button {
   border: 1px solid #a3937f;
   padding: 0.7rem 0.8rem;
@@ -332,13 +295,8 @@
   font-size: 1rem;
   line-height: 1.2;
 }
-.archive-controls button,
 .reader-notes button {
   cursor: pointer;
-}
-.archive-controls input,
-.archive-controls select {
-  width: 100%;
 }
 .archive-status,
 .page-turn,
@@ -454,12 +412,6 @@
 .reader-notes ul {
   line-height: 1.8;
 }
-.publication-footer .footer-invitation p {
-  font-family: var(--display-font);
-}
-.site-nav-link {
-  font-size: clamp(0.98rem, 1.25vw, 1.22rem);
-}
 @media (max-width: 760px) {
   .cover-grid {
     grid-template-columns: 1fr;
@@ -477,15 +429,6 @@
   .crown-edition .poem-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .archive-controls {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .archive-controls button {
-    justify-self: start;
-  }
-  .author-index {
-    columns: 2;
-  }
   .paired-features {
     grid-template-columns: 1fr;
   }
@@ -499,9 +442,6 @@
   .cover-copy h1 {
     font-size: clamp(4.8rem, 19vw, 6.2rem);
   }
-  .author-index {
-    columns: 1;
-  }
   .reading-sheet .poem-text {
     font-size: 1.1rem;
   }
@@ -513,5 +453,536 @@
   .crown-edition * {
     scroll-behavior: auto !important;
     transition: none !important;
+  }
+}
+
+/* Link titles, reading lists and controls follow the same printed grid. */
+.crown-edition ::selection {
+  background: #dfc8a5;
+  color: #24231e;
+}
+.crown-edition .poem-card h3 {
+  margin: 0;
+  max-width: none;
+  font-style: normal;
+  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+}
+.collection-links h3 a,
+.crown-edition .poem-card h3 a,
+.work-spread h2 a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45em;
+  text-decoration: none;
+}
+.collection-links h3 a:hover,
+.crown-edition .poem-card h3 a:hover,
+.work-spread h2 a:hover {
+  text-decoration: underline;
+}
+.crown-edition .fine-arrow {
+  display: inline-block;
+  width: 1.15em;
+  height: 0.75em;
+  flex-shrink: 0;
+  color: currentColor;
+}
+.crown-edition :is(.poem-card, .collection-links, .work-spread) .fine-arrow {
+  width: 0.7em;
+  color: var(--copper);
+}
+.crown-edition .edition-actions a {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+}
+.cover-excerpt {
+  border-left-width: 1px;
+}
+.cover-copy h1 {
+  text-wrap: initial;
+}
+.cover-plate figcaption {
+  font-family: var(--poem-font);
+  letter-spacing: 0;
+}
+.archive-heading {
+  padding-bottom: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+.archive-controls {
+  display: block;
+}
+.archive-controls label,
+.archive-controls button,
+.archive-controls input,
+.archive-controls select,
+.archive-facets summary,
+.clear-filters {
+  font-family: Arial, sans-serif;
+}
+.archive-controls label {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  color: #53483e;
+}
+.archive-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.6rem;
+}
+.archive-controls :is(input, select, button) {
+  border: 1px solid #aaa08e;
+  border-radius: 0;
+  padding: 0.7rem 0.85rem;
+  background: #fffaf2;
+  color: var(--type);
+  min-width: 0;
+  min-height: 46px;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.archive-controls input::placeholder {
+  color: #70665d;
+}
+.archive-controls input,
+.archive-controls select {
+  width: 100%;
+}
+.archive-controls button {
+  padding-inline: clamp(1rem, 3vw, 2.4rem);
+  background: #2b302b;
+  color: #fbf6e9;
+  border-color: #2b302b;
+  cursor: pointer;
+}
+.archive-controls button:hover {
+  background: #44483d;
+}
+.archive-facets {
+  padding: 0.55rem 0 0;
+}
+.archive-facets summary,
+.author-letters summary,
+.reader-notes summary {
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+.archive-facets summary::-webkit-details-marker,
+.author-letters summary::-webkit-details-marker,
+.reader-notes summary::-webkit-details-marker {
+  display: none;
+}
+.archive-facets summary {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  font-size: 0.92rem;
+}
+.archive-facets summary::after,
+.author-letters summary::after,
+.reader-notes summary::after {
+  content: "";
+  display: inline-block;
+  width: 0.46rem;
+  height: 0.46rem;
+  border: solid var(--copper);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.15rem) rotate(45deg);
+}
+.archive-facets[open] summary::after,
+.author-letters details[open] summary::after,
+.reader-notes details[open] summary::after {
+  transform: translateY(0.1rem) rotate(225deg);
+}
+.facet-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  padding: 0.35rem 0 1rem;
+}
+.clear-filters {
+  font-size: 0.92rem;
+  display: inline-block;
+  margin-block: 0.25rem;
+}
+.archive-status {
+  margin: 0.6rem 0 0.2rem;
+}
+.archive-status p {
+  margin: 0.5rem 0;
+}
+.crown-edition .poem-grid {
+  column-gap: clamp(1.75rem, 3vw, 3rem);
+}
+.crown-edition .poem-card {
+  padding-block: 1.15rem 0.4rem;
+}
+.fragment-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(11rem, 1fr) auto;
+  align-items: end;
+  gap: 0.85rem;
+}
+.fragment-controls .filter-field {
+  gap: 0.45rem;
+}
+.fragment-entry {
+  border-color: var(--rule);
+  padding: 1.7rem 0 1rem;
+}
+.fragment-entry h2 {
+  font-size: clamp(1.8rem, 2.8vw, 2.45rem);
+}
+.fragment-entry .eyeline {
+  margin: 0 0 0.75rem;
+}
+.fragment-entry blockquote {
+  margin-top: 0.9rem;
+}
+.fragment-entry blockquote p {
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+.fragment-entry .share-actions button,
+.reader-notes .share-actions button {
+  border: 0;
+  padding: 0 0.2rem 0 0;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  color: var(--copper);
+  font:
+    0.92rem/1.6 Arial,
+    sans-serif;
+  background: transparent;
+  cursor: pointer;
+}
+.fragment-entry .share-poem {
+  margin-top: 0.5rem;
+}
+.crown-edition .share-poem [role="status"]:empty {
+  min-height: 0;
+  margin: 0;
+}
+.crown-edition .manual-link input {
+  color: var(--type);
+  border-color: var(--copper);
+}
+.reading-breadcrumb {
+  width: min(700px, calc(100% - 2.5rem));
+}
+.reader-notes summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+}
+.reader-notes > section h2 {
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+}
+.reader-colophon .edition-actions {
+  gap: 0.4rem 1.35rem;
+}
+.author-letters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+.author-letters details {
+  border-top: 1px solid var(--rule);
+}
+.author-letters summary {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.3rem;
+}
+.author-letters summary span {
+  font: 600 2rem/1 var(--display-font);
+}
+.author-letters summary small {
+  margin-left: auto;
+  color: var(--sub);
+}
+.author-letters ul {
+  padding: 0;
+  margin: 0 0 1rem;
+  list-style: none;
+}
+.author-letters li a {
+  display: inline-block;
+  padding-block: 0.4rem;
+}
+
+.town-spread,
+.contact-spread,
+.book-spread,
+.work-spread,
+.work-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.town-spread,
+.book-spread,
+.contact-spread {
+  padding-block: clamp(2.8rem, 6vw, 5.5rem);
+  align-items: center;
+}
+.town-spread img,
+.book-spread img,
+.work-spread img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+}
+.town-spread p:not(.eyeline),
+.book-spread p:not(.eyeline),
+.work-spread p,
+.work-directory p,
+.visual-gallery p,
+.contact-project p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 54ch;
+}
+.home-edition {
+  padding-bottom: 0;
+}
+.book-spread h1,
+.contact-spread h1 {
+  margin: 0.18em 0;
+  font: 400 clamp(3.4rem, 6.2vw, 6.2rem)/0.95 var(--display-font);
+  letter-spacing: -0.055em;
+}
+.book-spread h1 em {
+  color: var(--copper);
+}
+.contact-spread {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: start;
+}
+.contact-spread .edition-intro {
+  padding: 0 0 1.5rem;
+  margin: 0;
+}
+.contact-mail {
+  font: 600 clamp(1.35rem, 2.5vw, 2.1rem)/1.35 var(--display-font);
+  overflow-wrap: anywhere;
+}
+.contact-project {
+  padding-block: 1.45rem;
+  border-bottom: 1px solid var(--rule);
+}
+.contact-project h2,
+.work-directory h2,
+.work-spread h2,
+.visual-gallery h2 {
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+.contact-project p {
+  margin: 0.5rem 0 0.75rem;
+}
+.contact-project > a,
+.contact-platforms a,
+.visual-gallery figcaption > a {
+  font:
+    0.98rem/1.8 Arial,
+    sans-serif;
+}
+.contact-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+}
+.contact-plate,
+.visual-gallery figure {
+  margin: 0;
+}
+.contact-plate img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.contact-plate figcaption {
+  margin-top: 0.65rem;
+  text-align: right;
+  font: 0.75rem/1.5 var(--poem-font);
+  color: var(--sub);
+}
+.work-spread h2 {
+  margin-top: 1rem;
+}
+.work-directory {
+  padding-top: 2.5rem;
+}
+.work-directory > section {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.3rem;
+}
+.work-directory h2 {
+  margin-bottom: 0.8rem;
+}
+.work-directory section > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: fit-content;
+  gap: 0.5rem;
+  padding-block: 0.55rem;
+  font:
+    1rem/1.45 Arial,
+    sans-serif;
+}
+.edition-record {
+  margin: 0;
+}
+.edition-record > div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0.8rem;
+  padding-block: 0.6rem;
+}
+.edition-record dt {
+  color: var(--sub);
+}
+.edition-record dd {
+  margin: 0;
+  line-height: 1.5;
+}
+.visual-gallery figure {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.4rem, 4vw, 4rem);
+  padding: 1.5rem 0;
+}
+.visual-gallery figure + figure {
+  border-top: 1px solid var(--rule);
+}
+.visual-gallery img {
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+}
+.music-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.4rem;
+  margin-top: 1.6rem;
+  font:
+    0.95rem/1.7 Arial,
+    sans-serif;
+}
+.music-contents a {
+  text-underline-offset: 0.24em;
+}
+.track-note .text-link {
+  margin: 0.25rem 1rem 0.25rem 0;
+}
+.track-list .expand-label {
+  font:
+    1.5rem/1 Arial,
+    sans-serif;
+  color: var(--gold);
+}
+.track-list [open] .expand-label {
+  transform: rotate(45deg);
+}
+.archive-page .score-section {
+  --rule: var(--line);
+  --copper: var(--gold);
+}
+.archive-page .score-section .score-list li {
+  border-color: var(--rule);
+}
+@media (max-width: 760px) {
+  .facet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fragment-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fragment-controls button {
+    justify-self: start;
+  }
+  .contact-spread,
+  .town-spread,
+  .book-spread,
+  .work-spread,
+  .visual-gallery figure {
+    grid-template-columns: 1fr;
+  }
+  .contact-plate img {
+    aspect-ratio: 1.75;
+  }
+  .book-spread,
+  .contact-spread {
+    padding-bottom: 0;
+  }
+  .town-spread {
+    gap: 1.25rem;
+  }
+  .work-spread {
+    gap: 2rem;
+  }
+}
+@media (max-width: 520px) {
+  .work-directory,
+  .author-letters,
+  .fragment-controls {
+    grid-template-columns: 1fr;
+  }
+  .work-directory {
+    gap: 1.75rem;
+  }
+  .archive-search-row {
+    gap: 0.4rem;
+  }
+}
+.studio-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 6vw, 6rem);
+  padding-block: clamp(2.4rem, 5vw, 4.6rem);
+}
+.studio-notes .eyeline {
+  margin: 0 0 0.8rem;
+}
+.studio-notes h2 {
+  font-size: clamp(2.1rem, 3.5vw, 3.4rem);
+}
+.studio-notes h2 a {
+  text-decoration: none;
+}
+.studio-notes h2 a:hover {
+  text-decoration: underline;
+}
+.studio-notes p:not(.eyeline) {
+  line-height: 1.6;
+  max-width: 48ch;
+}
+.fragment-share {
+  margin-top: 0.75rem;
+}
+.fragment-share summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: 0.65rem;
+  color: var(--copper);
+  font:
+    0.92rem/1.4 Arial,
+    sans-serif;
+}
+@media (max-width: 680px) {
+  .studio-notes {
+    grid-template-columns: 1fr;
   }
 }

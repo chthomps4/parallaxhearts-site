@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getVisibleQuotes } from "../lib/quotes";
 import { isLocalReview } from "../lib/poetry";
-import { buildMetadata, absoluteUrl } from "../lib/seo";
+import { buildMetadata, absoluteUrl, crownFacebook } from "../lib/seo";
 import QuotesIndex from "../components/QuotesIndex";
-import LiteraryNavigation from "../components/LiteraryNavigation";
+import Link from "next/link";
 import ReviewNote from "../components/ReviewNote";
 import JsonLd from "../components/JsonLd";
 
@@ -31,7 +31,7 @@ export default async function QuotesPage() {
   if (!quotes.length) notFound();
   const review = await isLocalReview();
   return (
-    <main className="publication-page">
+    <main className="crown-edition">
       <ReviewNote />
       {!review && (
         <JsonLd
@@ -54,21 +54,24 @@ export default async function QuotesPage() {
           }}
         />
       )}
-      <header className="editorial-container archive-intro">
-        <p className="editorial-label">Crown of Phases</p>
-        <h1>
-          Quotes <em>&amp; fragments.</em>
-        </h1>
-        <p className="hero-deck">
-          A thought, a moment, a little room to look again.
-        </p>
-        <LiteraryNavigation active="quotes" />
-      </header>
-      <section className="parchment-band">
-        <div className="editorial-container">
-          <QuotesIndex quotes={quotes} localReview={review} />
-        </div>
-      </section>
+      <div className="edition-container">
+        <header className="edition-intro">
+          <Link href="/crown-of-phases" className="eyeline">
+            Crown of Phases
+          </Link>
+          <h1>
+            Quotes <em>&amp; fragments</em>
+          </h1>
+          <p>
+            Short pieces by <Link href="/author/chad-t">Chad T.</Link>
+          </p>
+          <div className="edition-actions">
+            <Link href="/poetry">Poetry archive</Link>
+            <a href={crownFacebook}>Crown of Phases on Facebook</a>
+          </div>
+        </header>
+        <QuotesIndex quotes={quotes} localReview={review} />
+      </div>
     </main>
   );
 }

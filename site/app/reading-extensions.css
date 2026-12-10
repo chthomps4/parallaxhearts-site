@@ -246,3 +246,44 @@
     gap: 10px;
   }
 }
+
+/* Vallen keeps its night palette and the pages keep their original illustrations. */
+.novel-shell, .reader-shell { background: #141a1c; }
+.novel-title, .reader-title, .novel-card-title, .reader-nav-title {
+  font-family: var(--display-font);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.novel-container, .reader-container { width: min(1180px, calc(100% - clamp(2.5rem, 10vw, 10rem))); }
+.novel-button, .reader-button {
+  border-radius: 0;
+  font: 0.95rem/1.4 Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.novel-button-secondary, .reader-button-secondary { border-color: #72746a; background: transparent; }
+.novel-card, .reader-nav-card {
+  border: 0;
+  border-top: 1px solid #69695d;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 1.15rem 0.3rem;
+}
+.novel-card:hover, .reader-nav-card:hover {
+  background: transparent;
+  transform: none;
+}
+.novel-card:hover .novel-card-title,
+.reader-nav-card:hover .reader-nav-title { text-decoration: underline; text-underline-offset: 0.15em; }
+.reader-card, .novel-image-card, .reader-image, .reader-narration {
+  box-shadow: none;
+  border-radius: 0;
+  background: transparent;
+}
+.reader-card, .novel-image-card, .reader-narration { border: 0; }
+.reader-media { padding: 0; background: #101516; }
+.reader-content { padding-inline: 0; }
+.reader-narration { padding: 0; max-width: 46rem; }
+.reader-endlinks { display: flex; flex-wrap: wrap; gap: 0.65rem 1.5rem; }
+.reader-endlinks a { padding-block: 0.65rem; text-underline-offset: 0.22em; color: #e3c3a4; }

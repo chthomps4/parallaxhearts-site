@@ -93,15 +93,15 @@ with sync_playwright() as p:
         assert context.request.get(PUBLIC + route).status == 404
     interactions.append("Approved sitemap entries present; internal files and unknown poem remain inaccessible")
     page.goto(PUBLIC, wait_until="networkidle")
-    page.get_by_role("link", name="Read The Golden Section", exact=True).first.click()
-    page.wait_for_url(PUBLIC + "/poetry/the-golden-section")
-    assert page.url == PUBLIC + "/poetry/the-golden-section"
-    assert page.locator("h1").inner_text() == "The Golden Section"
+    page.get_by_role("link", name="Read One Ticket", exact=True).first.click()
+    page.wait_for_url(PUBLIC + "/poetry/one-ticket")
+    assert page.url == PUBLIC + "/poetry/one-ticket"
+    assert page.locator("h1").inner_text() == "One Ticket"
     page.get_by_role("button", name="Copy link", exact=True).click()
-    assert page.evaluate("navigator.clipboard.readText()") == "https://www.parallaxhearts.org/poetry/the-golden-section"
+    assert page.evaluate("navigator.clipboard.readText()") == "https://www.parallaxhearts.org/poetry/one-ticket"
     page.evaluate("Object.defineProperty(navigator, 'share', {configurable: true, value: async (data) => {window.__shared = data}})")
     page.get_by_role("button", name="Share poem", exact=True).click()
-    assert page.evaluate("window.__shared.url") == "https://www.parallaxhearts.org/poetry/the-golden-section"
+    assert page.evaluate("window.__shared.url") == "https://www.parallaxhearts.org/poetry/one-ticket"
     page.goto(PUBLIC)
     page.keyboard.press("Tab")
     assert page.get_by_role("link", name="Skip to content").evaluate("e=>e===document.activeElement")
@@ -111,21 +111,21 @@ with sync_playwright() as p:
 
     page.goto(REVIEW + "/poetry", wait_until="networkidle")
     search = page.get_by_role("searchbox", name="Find a poem")
-    search.fill("receipt")
-    assert page.locator(".poem-card").count() == 1
-    assert page.locator(".poem-card h3").inner_text() == "A Minor Correction"
+    search.fill("photography remains criminal")
+    expect(page.locator(".poem-card")).to_have_count(1)
+    expect(page.locator(".poem-card h3")).to_have_text("One Ticket")
     search.fill("does-not-exist-123")
-    assert page.locator(".poem-card").count() == 0
-    assert page.get_by_text("No poems match those filters.", exact=False).is_visible()
-    page.get_by_role("button", name="Clear filters").click()
-    assert page.locator(".poem-card").count() == len(POEMS)
-    page.get_by_label("Theme", exact=True).select_option("Sacred Geometry")
-    assert page.locator(".poem-card").count() == sum("Sacred Geometry" in poem["themes"] for poem in POEMS)
-    page.get_by_label("Collection", exact=True).select_option("Crown of Phases — Collection II")
-    assert page.locator(".poem-card").count() == 4
-    page.get_by_label("Form", exact=True).select_option("Free verse")
-    assert page.locator(".poem-card").count() == 4
-    interactions.append("Search, empty state, reset, theme/collection/form filters PASS")
+    expect(page.locator(".poem-card")).to_have_count(0)
+    expect(page.get_by_text("No poems matched.", exact=False)).to_be_visible()
+    page.get_by_role("link", name="Clear filters").click()
+    expect(page.locator(".poem-card")).to_have_count(min(18, len(POEMS)))
+    page.locator(".archive-facets summary").click()
+    page.get_by_label("Collection", exact=True).select_option("The Things We Choose")
+    expected = [p for p in POEMS if "The Things We Choose" in p.get("collections", [])]
+    expect(page.locator(".poem-card")).to_have_count(len(expected))
+    page.get_by_label("Form", exact=True).select_option(expected[0]["form"])
+    expect(page.locator(".poem-card")).to_have_count(sum(p["form"] == expected[0]["form"] for p in expected))
+    interactions.append("Archive search, empty state, reset and combined filters PASS")
 
     page.goto(REVIEW + "/poetry/the-rings", wait_until="networkidle")
     page.get_by_role("button", name="Copy local review link").click()
@@ -136,7 +136,7 @@ with sync_playwright() as p:
     expect(page.get_by_label("Poem link", exact=True)).to_have_value(REVIEW + "/poetry/the-rings")
     interactions.append("Review link clipboard and denied-clipboard manual fallback PASS")
 
-    assert page.locator("body > header").get_by_role("link", name="Music", exact=True).count() == 0
+    assert page.locator("body > header").get_by_role("link", name="Music", exact=True).count() == 1
     assert page.locator("body > header").get_by_role("link", name="Stories", exact=True).count() == 0
     page.goto(PUBLIC + "/music", wait_until="networkidle")
     assert page.locator(".track-list details").count() == 10
@@ -146,7 +146,7 @@ with sync_playwright() as p:
     page.goto(PUBLIC + "/project", wait_until="networkidle")
     page.locator(".archive-details summary").click()
     expect(page.get_by_role("heading", name="The town as archive.")).to_be_visible()
-    interactions.append("Four-link primary navigation, preserved ten-track guide and expandable Vallen archive PASS")
+    interactions.append("Primary navigation, preserved ten-track guide and expandable Vallen archive PASS")
 
     if QUOTES:
         assert context.request.get(PUBLIC + "/quotes").status == (200 if any(is_published(quote) for quote in QUOTES) else 404)
@@ -163,6 +163,7 @@ with sync_playwright() as p:
         expect(page.locator(".fragment-entry")).to_have_count(3)
         page.get_by_role("button", name="Clear filters").click()
         entry = page.locator("#the-first-point")
+        entry.locator(".fragment-share summary").click()
         entry.get_by_role("button", name="Copy local review link").click()
         expect(entry.get_by_role("status")).to_have_text("Link copied.")
         assert page.evaluate("navigator.clipboard.readText()") == REVIEW + "/quotes#the-first-point"
@@ -175,7 +176,8 @@ with sync_playwright() as p:
             quote = published_quotes[0]
             page.goto(PUBLIC + "/quotes", wait_until="networkidle")
             entry = page.locator("#" + quote["slug"])
-            entry.get_by_role("button", name="Copy link", exact=True).click()
+            entry.locator(".fragment-share summary").click()
+            entry.get_by_role("button", name="Copy link to " + quote["title"], exact=True).click()
             expect(entry.get_by_role("status")).to_have_text("Link copied.")
             assert page.evaluate("navigator.clipboard.readText()") == "https://www.parallaxhearts.org/quotes#" + quote["slug"]
             page.evaluate("Object.defineProperty(navigator, 'share', {configurable: true, value: async (data) => {window.__shared = data}})")
@@ -208,27 +210,26 @@ with sync_playwright() as p:
     page.goto(REVIEW, wait_until="networkidle")
     load_images(page)
     page.screenshot(path=str(OUT / "home-1487.png"), full_page=True)
-    page.locator(".home-hero").screenshot(path=str(OUT / "hero-section.png"))
-    page.locator(".parchment-band:not(.anchor-feature)").screenshot(path=str(OUT / "poetry-section.png"))
-    page.locator(".anchor-feature").screenshot(path=str(OUT / "anchor-section.png"))
-    page.locator(".explorations-section").screenshot(path=str(OUT / "explorations-section.png"))
+    page.locator(".cover-grid").screenshot(path=str(OUT / "hero-section.png"))
+    page.locator(".studio-notes").screenshot(path=str(OUT / "author-and-music.png"))
     context.close()
 
     mobile = browser.new_context(**p.devices["Pixel 5"], reduced_motion="reduce")
     page = mobile.new_page()
     page.goto(REVIEW, wait_until="networkidle")
-    button = page.get_by_role("button", name="Open navigation menu")
+    button = page.locator(".masthead-menu summary")
     button.click()
-    assert page.get_by_role("navigation", name="Mobile navigation").is_visible()
-    expect(page.get_by_role("navigation", name="Mobile navigation").get_by_role("link", name="Crown of Phases")).to_be_focused()
+    links = page.get_by_role("navigation", name="Mobile navigation")
+    expect(links).to_be_visible()
+    page.keyboard.press("Tab")
+    expect(links.get_by_role("link", name="Crown of Phases")).to_be_focused()
     page.keyboard.press("Escape")
-    assert button.get_attribute("aria-expanded") == "false"
-    assert button.evaluate("e => e === document.activeElement")
+    expect(links).to_be_hidden()
+    expect(button).to_be_focused()
     button.click()
-    page.get_by_role("navigation", name="Mobile navigation").get_by_role("link", name="Poetry", exact=True).click()
+    links.get_by_role("link", name="Poetry archive", exact=True).click()
     page.wait_for_url(REVIEW + "/poetry")
-    assert page.url == REVIEW + "/poetry"
-    assert page.get_by_role("button", name="Open navigation menu").get_attribute("aria-expanded") == "false"
+    expect(links).to_be_hidden()
     interactions.append("Pixel 5 emulation/reduced motion: menu focus, Escape, focus return, navigation reset PASS")
     mobile.close()
     browser.close()

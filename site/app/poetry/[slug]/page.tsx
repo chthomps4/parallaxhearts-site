@@ -11,6 +11,7 @@ import {
 import {
   absoluteUrl,
   authorEntity,
+  crownFacebook,
   publisherEntity,
   breadcrumbSchema,
   buildMetadata,
@@ -103,11 +104,14 @@ export default async function PoemPage({ params }: Props) {
           ]}
         />
       )}
-      <div className="edition-container reading-breadcrumb">
+      <nav
+        className="edition-container reading-breadcrumb"
+        aria-label="Poem navigation"
+      >
         <Link href="/poetry">Poetry archive</Link>
         <span aria-hidden="true">/</span>
         <Link href={collectionHref(p.collection)}>{p.collection}</Link>
-      </div>
+      </nav>
       <article className="reading-sheet">
         <header>
           <p className="eyeline">{p.form} · Crown of Phases</p>
@@ -142,6 +146,7 @@ export default async function PoemPage({ params }: Props) {
             </p>
           )}
           <div className="edition-actions">
+            <a href={crownFacebook}>Crown of Phases on Facebook</a>
             {p.collections.map((c) => (
               <Link key={c} href={collectionHref(c)}>
                 {c}
@@ -156,7 +161,7 @@ export default async function PoemPage({ params }: Props) {
         {p.facebook.some((f) => f.url) && (
           <details>
             <summary>
-              Facebook publication{p.facebook.length > 1 ? "s" : ""}
+              Original Facebook {p.facebook.length > 1 ? "posts" : "post"}
             </summary>
             <ul>
               {p.facebook.map(

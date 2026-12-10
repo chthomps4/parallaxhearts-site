@@ -6,6 +6,7 @@ import { getPublishedPoems } from "../../lib/poetry";
 import {
   absoluteUrl,
   authorEntity,
+  crownFacebook,
   breadcrumbSchema,
   buildMetadata,
 } from "../../lib/seo";
@@ -64,6 +65,9 @@ export default async function CollectionPage({ params }: Props) {
           <p className="credit">
             Poetry by <Link href="/author/chad-t">Chad T.</Link>
           </p>
+          <div className="edition-actions">
+            <a href={crownFacebook}>Crown of Phases on Facebook</a>
+          </div>
         </header>
         {works.length > 0 ? (
           <section>

@@ -1,41 +1,47 @@
+import Image from "next/image";
 import Link from "next/link";
+import Arrow from "../components/Arrow";
 import { buildMetadata } from "../lib/seo";
+
 export const metadata = buildMetadata({
   title: "Other work | Parallax Hearts",
   description:
-    "Listen to original Parallax Hearts music and explore the stories, book and visual art of What the Town Keeps.",
+    "Original Parallax Hearts music, the stories and art of What the Town Keeps, and essays on geometry and healing.",
   path: "/other-work",
 });
-const work = [
-  [
-    "Listen to the music",
-    "Original Parallax Hearts recordings and the What the Town Keeps track guide.",
-    "/music",
-  ],
-  [
-    "What the Town Keeps",
-    "Enter the fictional town of Vallen and follow its stories.",
-    "/project",
-  ],
-  [
-    "The visual novel",
-    "Read Chapter One, Ballast, page by page.",
-    "/graphic-novel",
-  ],
-  ["The book", "Visit the companion book archive.", "/book"],
-  ["Visual work", "Browse the artwork behind the story.", "/visuals"],
-  ["The shop", "Visit the project shop.", "/shop"],
-  [
-    "Sacred geometry",
-    "Explore the geometric forms that recur in the work.",
-    "/sacred-geometry",
-  ],
-  [
-    "Energy & healing",
-    "Read the notes on practices and evidence.",
-    "/energy-healing",
-  ],
+const projects = [
+  {
+    title: "Parallax Hearts music",
+    image: "/images/music-listen.jpg",
+    alt: "An acoustic guitar in a pool of warm light.",
+    href: "/music",
+    text: "The album What the Town Keeps and original scores for Crown of Phases.",
+  },
+  {
+    title: "What the Town Keeps",
+    image: "/images/story-world.jpg",
+    alt: "Rail lines lead into Vallen under a blue evening sky.",
+    href: "/project",
+    text: "Enter Vallen through its illustrated story, companion book, and visual archive.",
+  },
 ];
+const sections = [
+  [
+    "From Vallen",
+    [
+      ["Visual novel", "/graphic-novel"],
+      ["Companion book", "/book"],
+      ["Visual archive", "/visuals"],
+    ],
+  ],
+  [
+    "Essays",
+    [
+      ["Sacred geometry", "/sacred-geometry"],
+      ["Energy & healing", "/energy-healing"],
+    ],
+  ],
+] as const;
 export default function OtherWork() {
   return (
     <main className="crown-edition">
@@ -43,16 +49,39 @@ export default function OtherWork() {
         <header className="edition-intro">
           <p className="eyeline">Parallax Hearts</p>
           <h1>Other work</h1>
-          <p>Original music, visual art, and stories from Vallen.</p>
+          <p>Music, stories, and the images that connect them.</p>
         </header>
-        <div className="collection-links">
-          {work.map(([name, description, href]) => (
-            <article key={href}>
+        <div className="work-spread">
+          {projects.map((project) => (
+            <article key={project.href}>
+              <Image
+                src={project.image}
+                alt={project.alt}
+                width={768}
+                height={448}
+                sizes="(max-width: 760px) 90vw, 44vw"
+              />
               <h2>
-                <Link href={href}>{name} →</Link>
+                <Link href={project.href}>
+                  {project.title}
+                  <Arrow />
+                </Link>
               </h2>
-              <p>{description}</p>
+              <p>{project.text}</p>
             </article>
+          ))}
+        </div>
+        <div className="work-directory">
+          {sections.map(([title, links]) => (
+            <section key={title}>
+              <h2>{title}</h2>
+              {links.map(([label, href]) => (
+                <Link key={href} href={href}>
+                  {label}
+                  <Arrow />
+                </Link>
+              ))}
+            </section>
           ))}
         </div>
       </div>

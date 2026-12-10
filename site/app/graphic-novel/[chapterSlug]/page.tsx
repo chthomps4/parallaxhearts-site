@@ -1,3 +1,4 @@
+import { getFeaturedSoundtrackTrack } from "../../lib/music/what-the-town-keeps";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -84,6 +85,7 @@ export default async function ChapterRoute({ params }: PageProps) {
     }),
   ];
 
+  const recording = getFeaturedSoundtrackTrack();
   return (
     <main className="novel-shell">
       <JsonLd data={chapterJsonLd} />
@@ -124,10 +126,10 @@ export default async function ChapterRoute({ params }: PageProps) {
                 </Link>
               ) : null}
               <Link
-                href="/music"
+                href={recording?.listenUrl ?? "/music"}
                 className="novel-button novel-button-secondary"
               >
-                Listen to Ballast
+                {recording?.listenUrl ? `Listen to ${recording.title}` : "Explore the music"}
               </Link>
             </div>
             <p className="novel-page-total">
@@ -170,15 +172,12 @@ export default async function ChapterRoute({ params }: PageProps) {
               <p className="novel-card-copy">
                 {page.description}
               </p>
-              <p className="novel-card-link">
-                Read page
-              </p>
+
             </Link>
           ))}
         </div>
 
-        <div className="novel-soundtrack-block">
-        </div>
+
       </section>
     </main>
   );

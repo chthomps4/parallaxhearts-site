@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import EditorialFeature from "../components/EditorialFeature";
+import Image from "next/image";
 import JsonLd from "../components/JsonLd";
 import { companionBook } from "../lib/book";
-import { absoluteUrl, breadcrumbSchema, defaultKeywords } from "../lib/seo";
+import {
+  absoluteUrl,
+  breadcrumbSchema,
+  contactEmail,
+  defaultKeywords,
+} from "../lib/seo";
 import { getStoryAsset } from "../lib/story-assets";
 
 const bookAsset = getStoryAsset("field-notes");
@@ -49,152 +54,66 @@ export const metadata: Metadata = {
   },
 };
 
-const storyPaths = [
-  {
-    index: "01",
-    title: "The album",
-    description:
-      "The songs carry the emotional weather, voices, and pressure of Vallen.",
-    href: "/music",
-    label: "Listen",
-  },
-  {
-    index: "02",
-    title: "The companion book",
-    description:
-      "The longer written path is still being completed. This archive will hold only approved publication details as they become ready.",
-    href: "#book-details",
-    label: "View status",
-  },
-  {
-    index: "03",
-    title: "The visual novel",
-    description:
-      "The public archive opens the story page by page, beginning with Chapter One - Ballast.",
-    href: "/graphic-novel/chapter-one/page-001",
-    label: "Read page one",
-  },
-] as const;
-
 export default function BookPage() {
-  const structuredData = breadcrumbSchema([
-    { name: "Home", path: "/" },
-    { name: "Book", path: companionBook.route },
-  ]);
-
   return (
-    <main className="site-shell book-page">
-      <JsonLd data={structuredData} />
-
-      <header className="book-masthead">
-        <div className="site-container book-masthead-inner">
+    <main className="crown-edition">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Book", path: companionBook.route },
+        ])}
+      />
+      <div className="edition-container">
+        <header className="book-spread">
           <div>
-            <p className="kicker">Parallax Hearts / Volume in progress</p>
-            <h1 className="book-display-title">A longer road through Vallen.</h1>
-          </div>
-          <div className="book-masthead-note">
-            <span>{companionBook.statusLabel}</span>
-            <p>
-              Publication details will appear here only after they are approved.
-            </p>
-          </div>
-        </div>
-      </header>
-
-      <section className="editorial-section book-feature-section">
-        <div className="site-container">
-          <EditorialFeature
-            eyebrow={companionBook.eyebrow}
-            title={companionBook.headline}
-            description={companionBook.description}
-            detail={companionBook.relationship}
-            image={bookAsset.src}
-            imageAlt={bookAsset.alt}
-            primaryHref="#book-details"
-            primaryLabel="See what is confirmed"
-            secondaryHref="/graphic-novel"
-            secondaryLabel="Open the visual archive"
-            folio="Field notes / Vallen"
-            reverse
-          />
-        </div>
-      </section>
-
-      <section className="book-sequence-section" aria-labelledby="book-sequence-title">
-        <div className="site-container">
-          <p className="kicker">One world / three ways in</p>
-          <h2 id="book-sequence-title" className="book-section-title">
-            The music, the book, and the archive belong to the same weather.
-          </h2>
-
-          <div className="book-sequence-grid">
-            {storyPaths.map((path) => (
-              <article className="book-path-card" key={path.title}>
-                <p className="book-path-index">{path.index}</p>
-                <h3>{path.title}</h3>
-                <p>{path.description}</p>
-                <Link href={path.href}>{path.label}</Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="book-details" className="book-details-section" aria-labelledby="book-details-title">
-        <div className="site-container book-details-grid">
-          <div>
-            <p className="kicker">Edition record</p>
-            <h2 id="book-details-title" className="book-section-title">
-              Confirmed now. Everything else stays unannounced.
-            </h2>
-            <p className="book-section-copy">
-              This page is designed to grow with the book without publishing
-              draft details early or inventing information that has not been
-              decided.
-            </p>
-          </div>
-
-          <dl className="book-record" aria-label="Current companion book status">
-            {companionBook.confirmedDetails.map((detail) => (
-              <div className="book-record-row" key={detail.label}>
-                <dt>{detail.label}</dt>
-                <dd>{detail.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="site-container book-pending-panel">
-          <div>
-            <p className="kicker">Awaiting owner approval</p>
-            <h2>Details that remain intentionally private.</h2>
-          </div>
-          <ul>
-            {companionBook.pendingDetails.map((detail) => (
-              <li key={detail}>{detail}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="book-closing-section">
-        <div className="site-container book-closing-panel">
-          <p className="kicker">Follow the work</p>
-          <h2>Hear the record now. Join the book when it is ready.</h2>
-          <p>
-            Dispatches from Vallen is the current, intentionally simple path for
-            book notes, visual-novel pages, songs, and project updates.
-          </p>
-          <div className="book-closing-actions">
-            <a className="primary-button" href="#dispatches">
-              Follow book updates
-            </a>
-            <Link className="secondary-button" href="/music">
-              Hear the album
+            <Link href="/project" className="eyeline">
+              What the Town Keeps
             </Link>
+            <h1>
+              The companion <em>book</em>
+            </h1>
+            <p>
+              A longer road through Vallen. The forthcoming book follows the
+              same town as the Parallax Hearts album and the illustrated story.
+            </p>
+            <a href="#book-details">Publication details</a>
           </div>
+          <Image
+            src={bookAsset.src}
+            alt={bookAsset.alt}
+            width={bookAsset.width}
+            height={bookAsset.height}
+            sizes="(max-width: 760px) 90vw, 42vw"
+            priority
+          />
+        </header>
+        <div className="work-directory">
+          <section id="book-details">
+            <h2>Publication details</h2>
+            <dl className="edition-record">
+              {companionBook.confirmedDetails.map(({ label, value }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section id="dispatches">
+            <h2>Dispatches from Vallen</h2>
+            <p>Write to Chad T. to request book and story updates.</p>
+            <a
+              href={`mailto:${contactEmail}?subject=Dispatches%20from%20Vallen`}
+            >
+              Request updates by email
+            </a>
+            <Link href="/graphic-novel/chapter-one/page-001">
+              Read the visual novel
+            </Link>
+            <Link href="/music">Explore the album</Link>
+          </section>
         </div>
-      </section>
+      </div>
     </main>
   );
 }

@@ -1,51 +1,27 @@
 import Link from "next/link";
 import { socialLinks } from "../lib/seo";
-import Arrow from "../components/Arrow";
+
 export default function ShopPage() {
   return (
-    <main className="publication-page">
-      <header className="editorial-container archive-intro">
-        <p className="editorial-label">Shop</p>
-        <h1>
-          Take a little
-          <br />
-          <em>of the work with you.</em>
-        </h1>
-        <p className="hero-deck">
-          The existing Parallax Hearts Ko-fi page is the place to check current
-          offerings.
-        </p>
-      </header>
-      <section className="editorial-container reading-intro">
-        <div className="commerce-note">
-          <h2>Check the current listing.</h2>
+    <main className="crown-edition">
+      <div className="edition-container">
+        <header className="edition-intro">
+          <p className="eyeline">Parallax Hearts</p>
+          <h1>
+            The <em>shop</em>
+          </h1>
           <p>
-            Availability, prices, delivery details, and purchase terms are shown
-            on Ko-fi. This website does not take payments. Previous guide prices
-            and bundles are not listed here while their current availability is
-            being confirmed.
+            Browse the current Parallax Hearts offerings on Ko-fi. Each listing
+            includes its price and delivery details.
           </p>
-          <a
-            className="copper-button"
-            href={socialLinks.koFi}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Visit Parallax Hearts on Ko-fi <Arrow />
-          </a>
-        </div>
-        <div className="editorial-actions">
-          <Link className="text-link" href="/music">
-            Listen first <Arrow />
-          </Link>
-          <Link className="text-link" href="/support">
-            Other ways to support <Arrow />
-          </Link>
-          <Link className="text-link" href="/contact">
-            Ask about an item <Arrow />
-          </Link>
-        </div>
-      </section>
+          <div className="edition-actions">
+            <a className="ink-button" href={socialLinks.koFiShop}>
+              Visit the Ko-fi shop
+            </a>
+            <Link href="/contact">Ask about an item</Link>
+          </div>
+        </header>
+      </div>
     </main>
   );
 }

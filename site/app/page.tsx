@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { buildMetadata } from "./lib/seo";
+import { buildMetadata, crownFacebook } from "./lib/seo";
 import { getPublishedPoems } from "./lib/poetry";
+import Arrow from "./components/Arrow";
 import PoemCard from "./components/PoemCard";
 import CollectionLinks from "./components/CollectionLinks";
 
@@ -55,10 +56,10 @@ export default function Home() {
             <div className="edition-actions">
               {lead && (
                 <Link className="ink-button" href={"/poetry/" + lead.slug}>
-                  Read {lead.title} <span aria-hidden="true">↗</span>
+                  Read {lead.title} <Arrow />
                 </Link>
               )}
-              <Link href="/poetry">Explore all poetry →</Link>
+              <Link href="/poetry">Explore all poetry</Link>
             </div>
           </div>
           <figure className="cover-plate">
@@ -77,15 +78,15 @@ export default function Home() {
         </section>
         <section className="edition-section">
           <div className="section-top">
-            <h2>The collections</h2>
+            <h2>Start reading</h2>
             <Link href="/collections">All collections →</Link>
           </div>
-          <CollectionLinks archive />
+          <CollectionLinks featured includeArchive />
         </section>
         <section className="edition-section">
           <div className="section-top">
             <h2>Recently published</h2>
-            <Link href="/poetry">Poetry archive →</Link>
+            <a href={crownFacebook}>Crown of Phases on Facebook</a>
           </div>
           <div className="poem-grid">
             {recent.map((p) => (
@@ -93,41 +94,54 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <div className="studio-notes">
+          <section>
+            <p className="eyeline">Meet the author</p>
+            <h2>
+              <Link href="/author/chad-t">Chad T.</Link>
+            </h2>
+            <p>
+              The creator of Crown of Phases writes about feminine autonomy,
+              wit, and the ordinary moments that stay with us.
+            </p>
+            <Link href="/contact">Write to Chad T.</Link>
+          </section>
+          <section>
+            <p className="eyeline">Poetry &amp; music</p>
+            <h2>Poems with a score</h2>
+            <p>
+              In <em>The Things We Choose</em>, eight poems by Chad T. are
+              paired with four original instrumentals by Parallax Hearts.
+            </p>
+            <Link href="/collections/the-things-we-choose#companion-scores">
+              Hear the four scores
+            </Link>
+          </section>
+        </div>
       </div>
       <section className="ink-band">
-        <div className="edition-container paired-features">
+        <div className="edition-container town-spread">
+          <Image
+            src="/images/story-world.jpg"
+            alt="Dusk over the rooftops and rail lines of Vallen."
+            width={768}
+            height={512}
+            sizes="(max-width: 760px) 90vw, 44vw"
+          />
           <div>
-            <p className="eyeline">Poetry &amp; sound</p>
-            <h2>The Things We Choose</h2>
+            <p className="eyeline">Music &amp; stories</p>
+            <h2>What the Town Keeps</h2>
             <p>
-              Eight poems by Chad T., paired with four original scores by
-              Parallax Hearts.
+              An album by Parallax Hearts opens onto Vallen, a town of old
+              houses, rail lines, and rain.
             </p>
-            <Link href="/collections/the-things-we-choose">
-              Read and listen →
-            </Link>
+            <div className="edition-actions">
+              <Link href="/music">
+                Hear the album <Arrow />
+              </Link>
+              <Link href="/project">Enter Vallen</Link>
+            </div>
           </div>
-          <div>
-            <p className="eyeline">What the Town Keeps</p>
-            <h2>The music of Vallen</h2>
-            <p>
-              The original album, the companion book, and a visual novel set in
-              a rain-dark town.
-            </p>
-            <Link href="/music">Listen to the album →</Link>
-            <Link href="/project">Enter the story →</Link>
-          </div>
-        </div>
-      </section>
-      <section className="edition-container author-band">
-        <h2>Meet Chad T.</h2>
-        <p>
-          The poet behind Crown of Phases writes about feminine autonomy, wit,
-          and the ordinary moments that stay with us.
-        </p>
-        <div className="edition-actions">
-          <Link href="/author/chad-t">About the author →</Link>
-          <Link href="/contact">Send a note →</Link>
         </div>
       </section>
     </main>

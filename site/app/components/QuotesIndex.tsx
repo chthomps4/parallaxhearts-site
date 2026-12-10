@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { PublicQuote } from "../lib/quotes";
+import { absoluteUrl } from "../lib/seo";
 import SharePoem from "./SharePoem";
 
 export default function QuotesIndex({
@@ -24,7 +25,7 @@ export default function QuotesIndex({
   return (
     <>
       <form
-        className="poetry-filters fragment-filters"
+        className="archive-controls fragment-controls"
         role="search"
         onSubmit={(event) => event.preventDefault()}
       >
@@ -69,21 +70,27 @@ export default function QuotesIndex({
       <div className="fragment-grid">
         {filtered.map((quote) => (
           <article className="fragment-entry" id={quote.slug} key={quote.id}>
-            <p className="editorial-label">{quote.themes.join(" · ")}</p>
+            <p className="eyeline">{quote.themes.join(" · ")}</p>
             <h2>
               <a href={`#${quote.slug}`}>{quote.title}</a>
             </h2>
             <blockquote>
               <p>{quote.text}</p>
             </blockquote>
-            <SharePoem
-              title={quote.title}
-              url={`https://www.parallaxhearts.org/quotes#${quote.slug}`}
-              reviewPath={`/quotes#${quote.slug}`}
-              localReview={localReview}
-              kind="fragment"
-              compact
-            />
+            <details className="fragment-share">
+              <summary>
+                Share this fragment
+                <span className="visually-hidden"> · {quote.title}</span>
+              </summary>
+              <SharePoem
+                title={quote.title}
+                url={absoluteUrl(`/quotes#${quote.slug}`)}
+                reviewPath={`/quotes#${quote.slug}`}
+                localReview={localReview}
+                kind="fragment"
+                compact
+              />
+            </details>
           </article>
         ))}
       </div>
