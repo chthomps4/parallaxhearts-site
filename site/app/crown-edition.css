@@ -406,6 +406,7 @@
   color: var(--type);
   margin: 0;
 }
+.reader-notes .contact-note,
 .reader-notes .share-poem [role="status"] {
   color: var(--sub);
 }

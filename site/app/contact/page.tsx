@@ -47,6 +47,7 @@ export default function ContactPage() {
               <a href={socialLinks.instagram}>Instagram</a>
               <a href={socialLinks.youtube}>YouTube</a>
               <a href={socialLinks.soundCloud}>SoundCloud</a>
+              <a href={socialLinks.spotifyArtist}>Spotify</a>
             </div>
           </section>
         </div>

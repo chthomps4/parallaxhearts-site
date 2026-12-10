@@ -15,6 +15,7 @@ export const socialLinks = {
   koFiShop: "https://ko-fi.com/parallaxhearts/shop",
   soundCloud: "https://soundcloud.com/parallax-hearts",
   townAlbum: "https://soundcloud.com/parallax-hearts/sets/what-the-town-keeps",
+  spotifyArtist: "https://open.spotify.com/artist/1uXe54JSCpt1tHjE82zp6b",
   spotifyPlaylist: "https://open.spotify.com/playlist/6jB3kXIOJFWXxEoun1UAVi",
 };
 
@@ -116,6 +117,7 @@ export function musicGroupSchema() {
       socialLinks.youtube,
       socialLinks.koFi,
       socialLinks.soundCloud,
+      socialLinks.spotifyArtist,
     ],
     album: {
       "@type": "MusicAlbum",
