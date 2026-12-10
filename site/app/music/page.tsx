@@ -4,12 +4,15 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import JsonLd from "../components/JsonLd";
 import Arrow from "../components/Arrow";
-import { buildMetadata, breadcrumbSchema, musicAlbumSchema } from "../lib/seo";
+import {
+  buildMetadata,
+  breadcrumbSchema,
+  musicAlbumSchema,
+  socialLinks,
+} from "../lib/seo";
 import { getStoryAsset } from "../lib/story-assets";
 import { getPublicSoundtrackTracks } from "../lib/music/what-the-town-keeps";
 
-const spotifyPlaylistUrl =
-  "https://open.spotify.com/playlist/6jB3kXIOJFWXxEoun1UAVi?si=cd4ce5ae26bf4b00";
 const hero = getStoryAsset("music-listen");
 export const metadata: Metadata = buildMetadata({
   title: "Music | Parallax Hearts",
@@ -33,25 +36,28 @@ export default function MusicPage() {
       />
       <section className="editorial-container archive-hero">
         <div>
-          <p className="editorial-label">Other work · Music</p>
-          <h1>Music.</h1>
-          <h2>What the Town Keeps</h2>
+          <p className="editorial-label">Parallax Hearts · Music</p>
+          <h1>
+            What the
+            <br />
+            <em>Town Keeps</em>
+          </h1>
           <p className="hero-deck">
             A cinematic acoustic alternative album from the world of Vallen.
           </p>
           <div className="editorial-actions">
-            <a
-              className="copper-button"
-              href={spotifyPlaylistUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Listen on Spotify <Arrow />
+            <a className="copper-button" href={socialLinks.townAlbum}>
+              Play the album on SoundCloud <Arrow />
             </a>
-            <a className="text-link" href="#track-guide">
-              Track guide <Arrow />
+            <a className="text-link" href={socialLinks.spotifyPlaylist}>
+              Spotify playlist <Arrow />
             </a>
           </div>
+          <nav className="music-contents" aria-label="Music sections">
+            <a href="#track-guide">Track guide</a>
+            <a href="#companion-scores">Poetry scores</a>
+            <a href={socialLinks.musicFacebook}>Parallax Hearts on Facebook</a>
+          </nav>
         </div>
         <Image
           src={hero.src}
@@ -69,8 +75,8 @@ export default function MusicPage() {
       >
         <div className="section-heading-row">
           <div>
-            <h2 id="track-guide-title">The track guide.</h2>
-            <p>Open a title for its place in the story.</p>
+            <h2 id="track-guide-title">Track guide</h2>
+            <p>Select a track to listen or follow its story in Vallen.</p>
           </div>
         </div>
         <ol className="track-list">
@@ -82,11 +88,18 @@ export default function MusicPage() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="track-title">{track.title}</span>
-                  <span className="expand-label">Read note</span>
+                  <span className="expand-label" aria-hidden="true">
+                    +
+                  </span>
                 </summary>
                 <div className="track-note">
                   <p className="editorial-label">{track.chapter}</p>
                   <p>{track.connection}</p>
+                  {track.listenUrl && (
+                    <a className="text-link" href={track.listenUrl}>
+                      Play {track.title} on Spotify <Arrow />
+                    </a>
+                  )}
                   <Link className="text-link" href={track.href}>
                     Story thread <Arrow />
                   </Link>

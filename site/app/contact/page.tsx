@@ -1,71 +1,69 @@
 import Image from "next/image";
-import type { Metadata } from "next";
-import { buildMetadata, contactEmail, socialLinks } from "../lib/seo";
-import Arrow from "../components/Arrow";
+import Link from "next/link";
+import {
+  buildMetadata,
+  contactEmail,
+  crownFacebook,
+  socialLinks,
+} from "../lib/seo";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Contact | Parallax Hearts",
+export const metadata = buildMetadata({
+  title: "Contact & follow | Parallax Hearts",
   description:
-    "Contact Chad T. about Parallax Hearts poetry, music, writing, or visual work, and find the project’s existing social links.",
+    "Write to Chad T., follow Crown of Phases poetry on Facebook, and find the music channels for Parallax Hearts.",
   path: "/contact",
 });
-const links = [
-  ["Facebook", socialLinks.facebook],
-  ["Instagram", socialLinks.instagram],
-  ["YouTube", socialLinks.youtube],
-  ["SoundCloud", socialLinks.soundCloud],
-  ["Ko-fi", socialLinks.koFi],
-];
+
 export default function ContactPage() {
   return (
-    <main className="publication-page">
-      <header className="editorial-container archive-intro">
-        <p className="editorial-label">Contact &amp; follow</p>
-        <h1>
-          A conversation
-          <br />
-          <em>starts somewhere.</em>
-        </h1>
-        <p className="hero-deck">
-          A note about a poem, a question about the music, or an idea worth
-          sharing.
-        </p>
-      </header>
-      <section className="editorial-container contact-layout">
+    <main className="crown-edition">
+      <div className="edition-container contact-spread">
         <div>
-          <a className="contact-address" href={`mailto:${contactEmail}`}>
-            {contactEmail}
-          </a>
-          <p className="contact-note">
-            This link opens your email app. It does not submit a form or
-            subscribe you to a mailing list.
-          </p>
-          <div className="contact-links">
-            {links.map(([label, href]) => (
-              <a
-                href={href}
-                key={label}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {label}
-                <Arrow />
+          <header className="edition-intro">
+            <p className="eyeline">Parallax Hearts</p>
+            <h1>
+              Contact <em>&amp; follow</em>
+            </h1>
+            <p>
+              For a note about a poem, a recording, or the stories of Vallen,
+              write to <Link href="/author/chad-t">Chad T.</Link>
+            </p>
+            <a className="contact-mail" href={`mailto:${contactEmail}`}>
+              {contactEmail}
+            </a>
+          </header>
+          <section className="contact-project">
+            <h2>Crown of Phases</h2>
+            <p>Poems and their original Facebook editions.</p>
+            <a href={crownFacebook}>Crown of Phases on Facebook</a>
+          </section>
+          <section className="contact-project">
+            <h2>Parallax Hearts</h2>
+            <p>Recordings, videos, and updates from the music project.</p>
+            <div className="contact-platforms">
+              <a href={socialLinks.musicFacebook}>
+                Parallax Hearts on Facebook
               </a>
-            ))}
-          </div>
-          <p className="contact-note">
-            These links lead to external services. Keep sensitive personal or
-            health information out of email enquiries.
-          </p>
+              <a href={socialLinks.instagram}>Instagram</a>
+              <a href={socialLinks.youtube}>YouTube</a>
+              <a href={socialLinks.soundCloud}>SoundCloud</a>
+              <a href={socialLinks.spotifyArtist}>Spotify</a>
+            </div>
+          </section>
         </div>
-        <Image
-          src="/images/contact-porch.jpg"
-          alt="A warm porch light above a weathered door in the rain."
-          width={1200}
-          height={1400}
-          sizes="(max-width: 800px) 90vw, 45vw"
-        />
-      </section>
+        <figure className="contact-plate">
+          <Image
+            src="/images/contact-porch.jpg"
+            alt="A lit porch on a rainy night in Vallen."
+            width={1200}
+            height={1400}
+            sizes="(max-width: 760px) 90vw, 35vw"
+          />
+          <figcaption>
+            <Link href="/project">What the Town Keeps</Link> · Vallen
+          </figcaption>
+        </figure>
+      </div>
     </main>
   );
 }

@@ -30,9 +30,8 @@ export default function NovelPageView({
   const pageIndex = visiblePages.findIndex((item) => item.slug === page.slug);
   const pagePosition = pageIndex >= 0 ? pageIndex + 1 : 1;
   const pageTotal = Math.max(visiblePages.length, pagePosition);
-  const progressPercent = Math.round((pagePosition / pageTotal) * 100);
   const featuredTrack = getFeaturedSoundtrackTrack();
-  const listenLabel = `Listen to ${featuredTrack?.title ?? "Ballast"}`;
+  const listenLabel = featuredTrack?.listenUrl ? `Listen to ${featuredTrack.title}` : "Explore the music";
   const shareHref = `mailto:?subject=${encodeURIComponent(
     `Read ${page.title} from What the Town Keeps`
   )}&body=${encodeURIComponent(
@@ -95,7 +94,7 @@ export default function NovelPageView({
           <div className="reader-content">
             <header className="reader-header">
               <p className="reader-kicker">
-                {chapter.title} / Page {pagePosition} of {pageTotal}
+                {chapter.title}
               </p>
               <h1 className="reader-title">
                 {page.title}
@@ -103,73 +102,8 @@ export default function NovelPageView({
               <p className="reader-description">
                 {page.description}
               </p>
-              <div className="reader-actions">
-                {nextPage ? (
-                  <Link
-                    href={nextPage.path}
-                    className="reader-button reader-button-primary"
-                  >
-                    Continue reading
-                  </Link>
-                ) : (
-                  <Link
-                    href="/support"
-                    className="reader-button reader-button-primary"
-                  >
-                    Support the next page
-                  </Link>
-                )}
-                <Link
-                  href={chapter.path}
-                  className="reader-button reader-button-secondary"
-                >
-                  Chapter archive
-                </Link>
-                <Link
-                  href="/music"
-                  className="reader-button reader-button-secondary"
-                >
-                  {listenLabel}
-                </Link>
-              </div>
+              {isReviewOnly && showReviewDetails && <span className="reader-status-pill">{getNovelStatusLabel(page.status)}</span>}
             </header>
-
-            <div className="reader-meta">
-              <div className="reader-meta-row">
-                <span>Cinematic visual novel</span>
-                <span aria-hidden="true">/</span>
-                <span>{chapter.subtitle}</span>
-                {isReviewOnly && showReviewDetails ? (
-                  <span className="reader-status-pill">
-                    {getNovelStatusLabel(page.status)}
-                  </span>
-                ) : null}
-              </div>
-              <div
-                aria-label={`Reading progress: page ${pagePosition} of ${pageTotal}`}
-                className="reader-progress"
-              >
-                <div className="reader-progress-labels">
-                  <span>
-                    Page {pagePosition} of {pageTotal}
-                  </span>
-                  <span>{progressPercent}% through {chapter.subtitle}</span>
-                </div>
-                <div
-                  role="progressbar"
-                  aria-label={`Reading progress: page ${pagePosition} of ${pageTotal}`}
-                  aria-valuenow={progressPercent}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  className="reader-progress-track"
-                >
-                  <div
-                    className="reader-progress-fill"
-                    style={{ width: `${progressPercent}%` }}
-                  />
-                </div>
-              </div>
-            </div>
 
             <section
               aria-label="Page narration"
@@ -235,43 +169,11 @@ export default function NovelPageView({
               )}
             </nav>
 
-            <section
-              aria-label="After this page"
-              className="reader-after"
-            >
-              <div>
-                <p className="reader-kicker">
-                  After this page
-                </p>
-                <h2 className="reader-after-title">
-                  Keep the story and soundtrack moving.
-                </h2>
-                <p className="reader-after-copy">
-                  {featuredTrack?.supportCta ??
-                    "Support helps fund the next page, song, and visual piece from Vallen."}
-                </p>
-              </div>
-              <div className="reader-after-actions">
-                <Link
-                  href="/support"
-                  className="reader-button reader-button-primary"
-                >
-                  Support the next page
-                </Link>
-                <Link
-                  href="/music"
-                  className="reader-button reader-button-secondary"
-                >
-                  {listenLabel}
-                </Link>
-                <a
-                  href={shareHref}
-                  className="reader-button reader-button-secondary"
-                >
-                  Share this page
-                </a>
-              </div>
-            </section>
+            <div className="reader-endlinks">
+              <a href={featuredTrack?.listenUrl ?? "/music"}>{listenLabel}</a>
+              <a href={shareHref}>Share this page by email</a>
+              <Link href="/support">Support the visual novel</Link>
+            </div>
 
             {showReviewDetails ? (
               <section className="reader-review">

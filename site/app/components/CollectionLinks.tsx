@@ -3,44 +3,38 @@ import { collections } from "../lib/collections";
 import Arrow from "./Arrow";
 
 export default function CollectionLinks({
-  archive = false,
+  featured = false,
+  includeArchive = false,
 }: {
-  archive?: boolean;
+  featured?: boolean;
+  includeArchive?: boolean;
 }) {
-  const items = archive
-    ? [
-        ...collections
-          .slice(0, 2)
-          .map((c) => ({
-            name: c.name,
-            description: c.description,
-            href: "/collections/" + c.slug,
-          })),
-        {
-          name: "Complete poetry archive",
-          description:
-            "Find a poem by its title, a line you remember, or a subject you keep coming back to.",
-          href: "/poetry",
-        },
-      ]
-    : collections.map((c) => ({
-        name: c.name,
-        description: c.description,
-        href: "/collections/" + c.slug,
-      }));
+  const selected = featured
+    ? collections.slice(0, includeArchive ? 2 : 3)
+    : collections;
+  const items = selected.map(({ name, slug, description }) => ({
+    name,
+    href: "/collections/" + slug,
+    description,
+  }));
+  if (includeArchive)
+    items.push({
+      name: "Complete poetry archive",
+      href: "/poetry",
+      description:
+        "Search every published poem by title, theme, or a line you remember.",
+    });
   return (
     <div className="collection-links">
-      {items.map((c) => (
-        <article key={c.href}>
+      {items.map((collection) => (
+        <article key={collection.href}>
           <h3>
-            <Link href={c.href}>
-              {c.name}
-              <span aria-hidden="true">
-                <Arrow />
-              </span>
+            <Link href={collection.href}>
+              {collection.name}
+              <Arrow />
             </Link>
           </h3>
-          <p>{c.description}</p>
+          <p>{collection.description}</p>
         </article>
       ))}
     </div>

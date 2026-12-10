@@ -2,104 +2,94 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type KeyboardEvent, useEffect, useRef, useState } from "react";
-import { mainNavigation } from "../config/navigation";
+import { useEffect, useRef } from "react";
+import { mainNavigation, navigationCurrent } from "../config/navigation";
 
-function HeaderNavigation({ pathname }: { pathname: string }) {
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const firstLinkRef = useRef<HTMLAnchorElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
-  const activePath = /^(\/graphic-novel|\/book|\/story)/.test(pathname)
-    ? "/other-work"
-    : pathname;
+function NavigationLinks({
+  pathname,
+  onFollow,
+}: {
+  pathname: string;
+  onFollow?: () => void;
+}) {
+  return mainNavigation.map(([label, href]) => (
+    <Link
+      key={href}
+      href={href}
+      aria-current={navigationCurrent(pathname, href)}
+      onClick={onFollow}
+    >
+      {label}
+    </Link>
+  ));
+}
+
+export default function SiteHeader() {
+  const pathname = usePathname();
+  const menu = useRef<HTMLDetailsElement>(null);
+
   useEffect(() => {
-    if (open) firstLinkRef.current?.focus();
-  }, [open]);
-  useEffect(() => {
-    if (!open) return;
-    const closeOutside = (event: PointerEvent) => {
-      if (!panelRef.current?.contains(event.target as Node)) setOpen(false);
+    const disclosure = menu.current;
+    if (!disclosure) return;
+    const closeOutside = (event: Event) => {
+      if (disclosure.open && !disclosure.contains(event.target as Node))
+        disclosure.open = false;
     };
-    const desktop = window.matchMedia("(min-width: 1101px)");
+    const desktop = window.matchMedia("(min-width: 62rem)");
     const closeAtDesktop = () => {
-      if (desktop.matches) setOpen(false);
+      if (desktop.matches) disclosure.open = false;
     };
     document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     desktop.addEventListener("change", closeAtDesktop);
     return () => {
       document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
       desktop.removeEventListener("change", closeAtDesktop);
     };
-  }, [open]);
-  function escape(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === "Escape" && open) {
-      event.preventDefault();
-      setOpen(false);
-      buttonRef.current?.focus();
-    }
-  }
-  const current = (href: string) =>
-    activePath === href || activePath.startsWith(`${href}/`);
+  }, [pathname]);
+
   return (
-    <header className="site-header" aria-label="Primary site header">
-      <div className="editorial-container site-header-inner">
-        <Link href="/" className="site-brand" aria-label="Parallax Hearts home">
-          <span className="brand-orbit" aria-hidden="true" />
-          <span className="site-brand-main">Parallax Hearts</span>
+    <header className="masthead">
+      <div className="masthead-inner">
+        <Link
+          href="/"
+          className="masthead-brand"
+          aria-label="Parallax Hearts home"
+        >
+          <span className="phase-mark" aria-hidden="true" />
+          Parallax Hearts
         </Link>
-        <nav className="site-desktop-nav" aria-label="Primary navigation">
-          {mainNavigation.map(([label, href]) => (
-            <Link
-              href={href}
-              key={href}
-              className={`site-nav-link${current(href) ? " is-active" : ""}`}
-              aria-current={current(href) ? "page" : undefined}
-            >
-              {label}
-            </Link>
-          ))}
+        <nav className="masthead-desktop" aria-label="Primary navigation">
+          <NavigationLinks pathname={pathname} />
         </nav>
-        <div ref={panelRef} className="site-mobile-nav" onKeyDown={escape}>
-          <button
-            ref={buttonRef}
-            type="button"
-            className="site-mobile-menu-button"
-            aria-controls="mobile-site-navigation"
-            aria-expanded={open}
-            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            onClick={() => setOpen(!open)}
-          >
-            {open ? "Close" : "Menu"}
-          </button>
-          {open && (
-            <nav
-              id="mobile-site-navigation"
-              className="site-mobile-nav-panel"
-              aria-label="Mobile navigation"
-            >
-              {mainNavigation.map(([label, href], index) => (
-                <Link
-                  ref={index === 0 ? firstLinkRef : undefined}
-                  key={href}
-                  href={href}
-                  className={`site-mobile-link${current(href) ? " is-active" : ""}`}
-                  aria-current={current(href) ? "page" : undefined}
-                  onClick={() => setOpen(false)}
-                >
-                  {label}
-                </Link>
-              ))}
-            </nav>
-          )}
-        </div>
       </div>
+      <details
+        key={pathname}
+        ref={menu}
+        className="masthead-menu"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && event.currentTarget.open) {
+            event.preventDefault();
+            event.currentTarget.open = false;
+            event.currentTarget.querySelector("summary")?.focus();
+          }
+        }}
+      >
+        <summary>
+          <span className="menu-label">Menu</span>
+          <span className="close-label">Close</span>
+          <span className="menu-lines" aria-hidden="true" />
+        </summary>
+        <nav className="masthead-panel" aria-label="Mobile navigation">
+          <NavigationLinks
+            pathname={pathname}
+            onFollow={() => {
+              if (menu.current) menu.current.open = false;
+            }}
+          />
+        </nav>
+      </details>
     </header>
   );
-}
-export default function SiteHeader({ active }: { active?: string }) {
-  const pathname = usePathname();
-  // Root layout owns the sole header. Older archive pages retain inert instances.
-  if (active) return null;
-  return <HeaderNavigation key={pathname} pathname={pathname} />;
 }

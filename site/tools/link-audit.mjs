@@ -1,10 +1,43 @@
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { auditRoutes } from "./audit-config.mjs";
 import { startNextServer } from "./next-server.mjs";
 
 const server = await startNextServer();
 const failures = [];
+const crownPage = "https://www.facebook.com/Crownofphases/";
+const musicPage = "https://www.facebook.com/ParallaxHearts/";
+const destinations = new Map([
+  ["/", [crownPage]],
+  ["/crown-of-phases", [crownPage]],
+  ["/poetry", [crownPage]],
+  ["/collections", [crownPage]],
+  ["/author/chad-t", [crownPage]],
+  ["/quotes", [crownPage]],
+  [
+    "/music",
+    [
+      musicPage,
+      "https://soundcloud.com/parallax-hearts/sets/what-the-town-keeps",
+    ],
+  ],
+  ["/contact", [crownPage, musicPage]],
+  ["/shop", ["https://ko-fi.com/parallaxhearts/shop"]],
+  [
+    "/book",
+    ["mailto:chad@parallaxhearts.org?subject=Dispatches%20from%20Vallen"],
+  ],
+]);
+const poems = JSON.parse(
+  readFileSync(new URL("../content/poems.json", import.meta.url), "utf8"),
+);
+for (const poem of poems) {
+  const originals = (poem.facebook ?? []).flatMap((publication) =>
+    publication.url ? [publication.url] : [],
+  );
+  destinations.set("/poetry/" + poem.slug, [crownPage, ...originals]);
+}
 
 try {
   for (const [name, pathname] of auditRoutes) {
@@ -12,6 +45,12 @@ try {
     const html = await response.text();
     const h1Count = (html.match(/<h1(?:\s|>)/gi) ?? []).length;
 
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
+    for (const href of destinations.get(pathname) ?? []) {
+      const encoded = href.replaceAll("&", "&amp;");
+      if (!main.includes('href="' + encoded + '"'))
+        failures.push(`${pathname}: missing content link ${href}`);
+    }
     if (response.status !== 200) {
       failures.push(`${name}: expected 200, received ${response.status}.`);
     }
@@ -44,6 +83,7 @@ try {
         linkinatorCli,
         server.url,
         "--recurse",
+        "--check-fragments",
         "--skip",
         "^(?:mailto:|https?://(?!127\\.0\\.0\\.1(?::\\d+)?/))",
       ],

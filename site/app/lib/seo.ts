@@ -5,13 +5,18 @@ export const SITE_NAME = "Parallax Hearts";
 export const DEFAULT_OG_IMAGE = "/opengraph-image";
 export const contactEmail = "chad@parallaxhearts.org";
 
+export const crownFacebook = "https://www.facebook.com/Crownofphases/";
+
 export const socialLinks = {
-  facebook: "https://www.facebook.com/ParallaxHearts/",
-  instagram:
-    "https://www.instagram.com/parallax_hearts?igsh=MW11d2h3c3IxODhzYQ%3D%3D&utm_source=qr",
-  youtube: "https://youtube.com/@parallaxhearts-u7q?si=VZZQD2j6J1MEY-pk",
+  musicFacebook: "https://www.facebook.com/ParallaxHearts/",
+  instagram: "https://www.instagram.com/parallax_hearts/",
+  youtube: "https://www.youtube.com/@parallaxhearts-u7q",
   koFi: "https://ko-fi.com/parallaxhearts",
+  koFiShop: "https://ko-fi.com/parallaxhearts/shop",
   soundCloud: "https://soundcloud.com/parallax-hearts",
+  townAlbum: "https://soundcloud.com/parallax-hearts/sets/what-the-town-keeps",
+  spotifyArtist: "https://open.spotify.com/artist/1uXe54JSCpt1tHjE82zp6b",
+  spotifyPlaylist: "https://open.spotify.com/playlist/6jB3kXIOJFWXxEoun1UAVi",
 };
 
 type BuildMetadataInput = {
@@ -107,11 +112,12 @@ export function musicGroupSchema() {
     url: SITE_URL,
     image: absoluteUrl("/images/music-listen.jpg"),
     sameAs: [
-      socialLinks.facebook,
+      socialLinks.musicFacebook,
       socialLinks.instagram,
       socialLinks.youtube,
       socialLinks.koFi,
       socialLinks.soundCloud,
+      socialLinks.spotifyArtist,
     ],
     album: {
       "@type": "MusicAlbum",
@@ -183,6 +189,8 @@ export function musicAlbumSchema(
     title: string;
     href: string;
     connection: string;
+    slug: string;
+    listenUrl?: string;
   }[],
 ) {
   return {
@@ -201,7 +209,8 @@ export function musicAlbumSchema(
       position: index + 1,
       name: track.title,
       description: track.connection,
-      url: absoluteUrl(track.href),
+      url: absoluteUrl("/music#" + track.slug),
+      ...(track.listenUrl && { sameAs: track.listenUrl }),
       byArtist: {
         "@type": "MusicGroup",
         name: SITE_NAME,
@@ -215,7 +224,6 @@ export function musicAlbumSchema(
   };
 }
 
-export const crownFacebook = "https://www.facebook.com/Crownofphases/";
 export function authorEntity() {
   return {
     "@type": "Person",

@@ -1,3 +1,4 @@
+import { getFeaturedSoundtrackTrack } from "../lib/music/what-the-town-keeps";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -55,25 +56,23 @@ export default function GraphicNovelLandingPage() {
 
   const accessCards = [
     {
-      title: "Start Chapter One",
-      description:
-        "Begin at the crossing, where Elias Vale enters Vallen for a routine inspection.",
-      href: firstPage.path,
-      eyebrow: "Read",
-    },
-    {
       title: "Latest page",
       description:
-        "Continue with the newest owner-approved page in the public archive.",
+        "Continue with the latest published page of Ballast.",
       href: latestPage.path,
       eyebrow: `Page ${latestPage.number}`,
     },
     {
-      title: "Chapter archive",
-      description:
-        "Browse the Chapter One pages in order and follow Elias deeper into Vallen.",
-      href: chapter.path,
-      eyebrow: "Index",
+      title: "The visual archive",
+      description: "The streets, rail lines, and interiors that give Vallen its shape.",
+      href: "/visuals",
+      eyebrow: "Artwork",
+    },
+    {
+      title: "The companion book",
+      description: "Publication details for the forthcoming book set in Vallen.",
+      href: "/book",
+      eyebrow: "Book",
     },
   ];
   const graphicNovelJsonLd = [
@@ -90,6 +89,7 @@ export default function GraphicNovelLandingPage() {
     }),
   ];
 
+  const recording = getFeaturedSoundtrackTrack();
   return (
     <main className="novel-shell">
       <JsonLd data={graphicNovelJsonLd} />
@@ -122,10 +122,10 @@ export default function GraphicNovelLandingPage() {
               Open archive
             </Link>
             <Link
-              href="/music"
+              href={recording?.listenUrl ?? "/music"}
               className="novel-button novel-button-secondary"
             >
-              Listen to Ballast
+              {recording?.listenUrl ? `Listen to ${recording.title}` : "Explore the music"}
             </Link>
           </div>
         </div>
@@ -162,15 +162,12 @@ export default function GraphicNovelLandingPage() {
               <p className="novel-card-copy">
                 {card.description}
               </p>
-              <p className="novel-card-link">
-                Open path
-              </p>
+
             </Link>
           ))}
         </div>
 
-        <div className="novel-soundtrack-block">
-        </div>
+
       </section>
     </main>
   );

@@ -68,36 +68,49 @@ export default function ArchiveFilters({ values, choices }: Props) {
         );
       }}
     >
-      <label className="search-field" htmlFor="poetry-search">
-        Find a poem
-        <input
-          type="search"
-          id="poetry-search"
-          name="q"
-          defaultValue={values.q}
-          placeholder="A title, a word, a line…"
-        />
-      </label>
-      {choices.map((c) => (
-        <label key={c.name} htmlFor={"poetry-" + c.name}>
-          <span id={"poetry-label-" + c.name}>{c.label}</span>
-          <select
-            aria-labelledby={"poetry-label-" + c.name}
-            id={"poetry-" + c.name}
-            name={c.name}
-            defaultValue={values[c.name]}
-          >
-            {c.options.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
+      <div className="archive-search-row">
+        <label className="search-field" htmlFor="poetry-search">
+          Find a poem
+          <input
+            type="search"
+            id="poetry-search"
+            name="q"
+            defaultValue={values.q}
+            placeholder="A title, a word, a line…"
+          />
         </label>
-      ))}
-      <button type="submit">Search</button>
+        <button type="submit">Search</button>
+      </div>
+      <details
+        className="archive-facets"
+        open={
+          choices.some((choice) => Boolean(values[choice.name])) || undefined
+        }
+      >
+        <summary>Filters &amp; sort</summary>
+        <div className="facet-grid">
+          {choices.map((c) => (
+            <label key={c.name} htmlFor={"poetry-" + c.name}>
+              <span id={"poetry-label-" + c.name}>{c.label}</span>
+              <select
+                aria-labelledby={"poetry-label-" + c.name}
+                id={"poetry-" + c.name}
+                name={c.name}
+                defaultValue={values[c.name]}
+              >
+                {c.options.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+        </div>
+      </details>
       {Object.values(values).some(Boolean) && (
         <Link
+          className="clear-filters"
           href="/poetry"
           scroll={false}
           onClick={() => {

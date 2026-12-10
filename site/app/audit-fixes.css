@@ -1,14 +1,4 @@
-/* Audit repair overrides — May 13, 2026 */
-
-/* Older page-level SiteHeader instances return null in the component, but keep
-   this as a safe fallback while the last legacy page layouts are refactored. */
-#main-content main.site-shell > .site-header {
-  display: none;
-}
-
-/* Mobile tap target repair for small inline/footer links. */
-footer a,
-.site-mobile-link,
-.site-nav-link {
+/* Keep links in reading colophons and the site footer comfortably tappable. */
+footer a {
   min-height: 44px;
 }

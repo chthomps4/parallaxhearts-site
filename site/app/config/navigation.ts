@@ -1,25 +1,26 @@
 export const mainNavigation = [
   ["Crown of Phases", "/crown-of-phases"],
-  ["Read the poems", "/poetry"],
-  ["Collections", "/collections"],
-  ["Listen", "/music"],
-  ["About Chad T.", "/author/chad-t"],
-  ["Other work", "/other-work"],
-] as const;
-export const footerMainLinks = [
-  ["Crown of Phases", "/crown-of-phases"],
   ["Poetry archive", "/poetry"],
   ["Collections", "/collections"],
-  ["Quotes & fragments", "/quotes"],
-  ["Chad T.", "/author/chad-t"],
-  ["Poetry RSS", "/poetry/feed.xml"],
-] as const;
-export const footerArchiveLinks = [
   ["Music", "/music"],
-  ["Stories · Vallen", "/project"],
-  ["Visuals", "/visuals"],
-  ["Book archive", "/book"],
-  ["Visual novel", "/graphic-novel"],
-  ["Sacred geometry", "/sacred-geometry"],
-  ["Energy & healing", "/energy-healing"],
+  ["Other work", "/other-work"],
+  ["About Chad T.", "/author/chad-t"],
 ] as const;
+
+const projectSections: Record<string, string> = {
+  quotes: "/poetry",
+  project: "/other-work",
+  story: "/other-work",
+  book: "/other-work",
+  visuals: "/other-work",
+  "graphic-novel": "/other-work",
+  "sacred-geometry": "/other-work",
+  "energy-healing": "/other-work",
+};
+
+export function navigationCurrent(pathname: string, href: string) {
+  if (pathname === href) return "page";
+  const section = projectSections[pathname.split("/")[1]];
+  if (section === href || pathname.startsWith(href + "/")) return "location";
+  return undefined;
+}

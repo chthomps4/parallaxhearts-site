@@ -38,6 +38,7 @@ export default function CrownHub() {
           name: "Crown of Phases",
           url: absoluteUrl("/crown-of-phases"),
           author: authorEntity(),
+          sameAs: crownFacebook,
         }}
       />
       <div className="edition-container">
@@ -55,12 +56,12 @@ export default function CrownHub() {
           </p>
           <div className="edition-actions">
             <Link className="ink-button" href="/poetry">
-              Read the poems ↗
+              Read the poems →
             </Link>
             <Link href="/collections/the-things-we-choose">
               Poetry with music →
             </Link>
-            <a href={crownFacebook}>Facebook editions ↗</a>
+            <a href={crownFacebook}>Crown of Phases on Facebook</a>
           </div>
         </header>
         <section className="edition-section">
@@ -78,7 +79,7 @@ export default function CrownHub() {
             <h2>Collections</h2>
             <Link href="/collections">See all →</Link>
           </div>
-          <CollectionLinks archive />
+          <CollectionLinks featured />
         </section>
         <div className="paired-features hub-notes">
           <section>

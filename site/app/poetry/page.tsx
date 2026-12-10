@@ -1,7 +1,7 @@
 import Link from "next/link";
 import PoetryIndex, { type ArchiveQuery } from "../components/PoetryIndex";
 import ReviewNote from "../components/ReviewNote";
-import { buildMetadata } from "../lib/seo";
+import { buildMetadata, crownFacebook } from "../lib/seo";
 import { getVisiblePoems, isLocalReview } from "../lib/poetry";
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {
@@ -34,9 +34,8 @@ export default async function PoetryPage({
             Original poems by <Link href="/author/chad-t">Chad T.</Link>
           </p>
           <div className="edition-actions">
-            <Link href="/collections">Browse collections</Link>
             <Link href="/quotes">Quotes &amp; fragments</Link>
-            <a href="/poetry/feed.xml">Poetry RSS</a>
+            <a href={crownFacebook}>Crown of Phases on Facebook</a>
           </div>
         </header>
         <PoetryIndex poems={poems} query={query} />

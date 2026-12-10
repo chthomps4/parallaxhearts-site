@@ -18,6 +18,9 @@ export default function AuthorPage() {
   const poems = getPublishedPoems().sort((a, b) =>
     a.title.localeCompare(b.title, "en"),
   );
+  const letters = Object.groupBy(poems, (poem) =>
+    poem.title[0].toLocaleUpperCase("en"),
+  );
   return (
     <main className="crown-edition">
       <JsonLd
@@ -34,7 +37,6 @@ export default function AuthorPage() {
         <header className="edition-intro">
           <p className="eyeline">The author</p>
           <h1>Chad T.</h1>
-          <p className="author-role">Poet and creator of Crown of Phases</p>
           <p>{bio}</p>
           <div className="edition-actions">
             <Link href="/contact">Contact Chad T.</Link>
@@ -43,14 +45,29 @@ export default function AuthorPage() {
           </div>
         </header>
         <section>
-          <h2>Published poetry</h2>
-          <ul className="author-index">
-            {poems.map((p) => (
-              <li key={p.slug}>
-                <Link href={"/poetry/" + p.slug}>{p.title}</Link>
-              </li>
+          <div className="section-top">
+            <h2>Published poetry</h2>
+            <Link href="/poetry">Search all {poems.length} poems</Link>
+          </div>
+          <div className="author-letters">
+            {Object.entries(letters).map(([letter, works = []]) => (
+              <details key={letter}>
+                <summary>
+                  <span>{letter}</span>
+                  <small>
+                    {works.length} {works.length === 1 ? "poem" : "poems"}
+                  </small>
+                </summary>
+                <ul>
+                  {works.map((poem) => (
+                    <li key={poem.slug}>
+                      <Link href={"/poetry/" + poem.slug}>{poem.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
             ))}
-          </ul>
+          </div>
         </section>
       </div>
     </main>
