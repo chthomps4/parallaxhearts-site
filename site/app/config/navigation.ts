@@ -1,5 +1,15 @@
-export const mainNavigation = [
-  ["Crown of Phases", "/crown-of-phases"],
+import { crownSite } from "../lib/seo";
+
+const mainNavigation = [
+  ["Music", "/music"],
+  ["Vallen", "/project"],
+  ["Crown of Phases", crownSite],
+  ["Other work", "/other-work"],
+  ["About Chad T.", "/author/chad-t"],
+] as const;
+
+const readingNavigation = [
+  ["Crown of Phases", crownSite],
   ["Poetry archive", "/poetry"],
   ["Collections", "/collections"],
   ["Music", "/music"],
@@ -7,13 +17,18 @@ export const mainNavigation = [
   ["About Chad T.", "/author/chad-t"],
 ] as const;
 
+export function navigationFor(pathname: string) {
+  return /^\/(crown-of-phases|poetry|collections|quotes|author)(\/|$)/.test(pathname)
+    ? readingNavigation
+    : mainNavigation;
+}
+
 const projectSections: Record<string, string> = {
   quotes: "/poetry",
-  project: "/other-work",
-  story: "/other-work",
-  book: "/other-work",
-  visuals: "/other-work",
-  "graphic-novel": "/other-work",
+  story: "/project",
+  book: "/project",
+  visuals: "/project",
+  "graphic-novel": "/project",
   "sacred-geometry": "/other-work",
   "energy-healing": "/other-work",
 };

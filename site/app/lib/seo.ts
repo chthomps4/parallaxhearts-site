@@ -5,6 +5,7 @@ export const SITE_NAME = "Parallax Hearts";
 export const DEFAULT_OG_IMAGE = "/opengraph-image";
 export const contactEmail = "chad@parallaxhearts.org";
 
+export const crownSite = "https://crownofphases.space/";
 export const crownFacebook = "https://www.facebook.com/Crownofphases/";
 
 export const socialLinks = {

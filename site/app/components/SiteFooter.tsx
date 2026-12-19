@@ -8,12 +8,13 @@ export default function SiteFooter() {
         <div className="colophon-brand">
           <Link href="/">Parallax Hearts</Link>
           <p>
-            Independent poetry, music,
+            Independent music, poetry,
             <br /> and stories.
           </p>
         </div>
         <nav aria-label="Crown of Phases links">
           <h2>Crown of Phases</h2>
+          <Link href="/crown-of-phases">First readings</Link>
           <Link href="/poetry">Poetry archive</Link>
           <Link href="/collections">Collections</Link>
           <Link href="/quotes">Quotes &amp; fragments</Link>

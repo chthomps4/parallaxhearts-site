@@ -1,10 +1,10 @@
 /* The navigation and imprint share one measure with the Crown pages. */
 .masthead,
 .site-colophon {
-  --nav-ink: #1b201f;
+  --nav-ink: #0b1014;
   --nav-text: #fbf5e9;
-  --nav-muted: #d1c9b9;
-  --nav-copper: #e3b490;
+  --nav-muted: #e5ded3;
+  --nav-copper: #e8bd74;
   --nav-rule: #4b504a;
   --edge: max(clamp(1.25rem, 5vw, 5rem), calc((100% - 1180px) / 2));
   background: var(--nav-ink);
@@ -26,7 +26,7 @@
   margin-inline: var(--edge);
 }
 .masthead-inner {
-  min-height: 5rem;
+  min-height: 4.6rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -45,7 +45,7 @@
 .phase-mark {
   position: relative;
   display: inline-block;
-  width: 1.7rem;
+  width: 2rem;
   aspect-ratio: 1;
   border: 1px solid var(--nav-copper);
   border-radius: 50%;
@@ -62,12 +62,12 @@
 .masthead-desktop {
   display: flex;
   align-items: center;
-  gap: clamp(1.05rem, 1.9vw, 2rem);
+  gap: clamp(1.05rem, 2.65vw, 2.65rem);
 }
 .masthead-desktop a,
 .masthead-menu summary {
   font:
-    0.94rem/1.3 Arial,
+    1rem/1.3 Arial,
     sans-serif;
   text-decoration: none;
 }

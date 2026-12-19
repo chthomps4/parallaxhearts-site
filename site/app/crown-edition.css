@@ -48,7 +48,6 @@
 .crown-edition .eyeline,
 .credit,
 .archive-status,
-.cover-plate figcaption,
 .reader-colophon,
 .reading-breadcrumb,
 .edition-actions,
@@ -89,62 +88,9 @@
   background: #514133;
   color: white;
 }
-.cover-grid {
-  display: grid;
-  grid-template-columns: 1.06fr 0.94fr;
-  align-items: center;
-  gap: clamp(2rem, 6vw, 7rem);
-  padding: clamp(2.5rem, 5.5vw, 5.5rem) 0;
-  border-bottom: 1px solid var(--rule);
-}
-.cover-copy h1 {
-  font-size: clamp(5.2rem, 9.9vw, 9.1rem);
-  font-weight: 400;
-  line-height: 0.79;
-  letter-spacing: -0.065em;
-  margin: 0.26em 0 0.28em;
-}
-.cover-copy h1 em,
 .edition-intro h1 em {
   font-weight: 400;
   color: var(--copper);
-}
-.cover-excerpt {
-  margin: clamp(1.8rem, 3vw, 3rem) 0 1.55rem;
-  padding-left: 1.15rem;
-  border-left: 2px solid #ab7954;
-}
-.cover-excerpt blockquote {
-  font-family: var(--display-font);
-  font-weight: 600;
-  font-size: clamp(1.32rem, 2.15vw, 1.78rem);
-  line-height: 1.15;
-  white-space: pre-line;
-  margin: 0;
-}
-.cover-excerpt p {
-  font-size: 0.92rem;
-  margin: 0.55rem 0 0;
-  color: var(--sub);
-}
-.cover-plate {
-  margin: 0;
-  align-self: center;
-}
-.cover-plate img {
-  width: 100%;
-  height: auto;
-  display: block;
-  background: #1f1d21;
-}
-.cover-plate figcaption {
-  display: flex;
-  gap: 0.55em;
-  justify-content: flex-end;
-  font-size: 0.72rem;
-  color: var(--sub);
-  margin-top: 0.55rem;
-  letter-spacing: 0.09em;
 }
 .edition-section {
   padding: clamp(2.5rem, 5vw, 4.75rem) 0;
@@ -216,16 +162,6 @@
   white-space: pre-line;
   color: var(--sub);
   margin: 0.8rem 0;
-}
-.ink-band {
-  background: #282925;
-  color: #f6eddd;
-}
-.ink-band .eyeline {
-  color: #e0b997;
-}
-.ink-band a:hover {
-  color: #eed0ac;
 }
 .paired-features {
   display: grid;
@@ -414,18 +350,6 @@
   line-height: 1.8;
 }
 @media (max-width: 760px) {
-  .cover-grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-  .cover-plate {
-    max-width: 32rem;
-  }
-  .cover-plate img {
-    aspect-ratio: 1.8;
-    object-fit: cover;
-    object-position: center 47%;
-  }
   .collection-links,
   .crown-edition .poem-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -439,9 +363,6 @@
   .crown-edition .poem-grid {
     grid-template-columns: 1fr;
     gap: 0.5rem;
-  }
-  .cover-copy h1 {
-    font-size: clamp(4.8rem, 19vw, 6.2rem);
   }
   .reading-sheet .poem-text {
     font-size: 1.1rem;
@@ -496,16 +417,6 @@
   display: inline-flex;
   gap: 0.5em;
   align-items: center;
-}
-.cover-excerpt {
-  border-left-width: 1px;
-}
-.cover-copy h1 {
-  text-wrap: initial;
-}
-.cover-plate figcaption {
-  font-family: var(--poem-font);
-  letter-spacing: 0;
 }
 .archive-heading {
   padding-bottom: 1.6rem;
@@ -721,7 +632,6 @@
   padding-block: 0.4rem;
 }
 
-.town-spread,
 .contact-spread,
 .book-spread,
 .work-spread,
@@ -730,13 +640,11 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(2rem, 5vw, 5rem);
 }
-.town-spread,
 .book-spread,
 .contact-spread {
   padding-block: clamp(2.8rem, 6vw, 5.5rem);
   align-items: center;
 }
-.town-spread img,
 .book-spread img,
 .work-spread img {
   width: 100%;
@@ -744,7 +652,6 @@
   aspect-ratio: 1.65;
   object-fit: cover;
 }
-.town-spread p:not(.eyeline),
 .book-spread p:not(.eyeline),
 .work-spread p,
 .work-directory p,
@@ -753,9 +660,6 @@
   font-size: 1.05rem;
   line-height: 1.6;
   max-width: 54ch;
-}
-.home-edition {
-  padding-bottom: 0;
 }
 .book-spread h1,
 .contact-spread h1 {
@@ -915,7 +819,6 @@
     justify-self: start;
   }
   .contact-spread,
-  .town-spread,
   .book-spread,
   .work-spread,
   .visual-gallery figure {
@@ -927,9 +830,6 @@
   .book-spread,
   .contact-spread {
     padding-bottom: 0;
-  }
-  .town-spread {
-    gap: 1.25rem;
   }
   .work-spread {
     gap: 2rem;
@@ -948,28 +848,6 @@
     gap: 0.4rem;
   }
 }
-.studio-notes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.75rem, 6vw, 6rem);
-  padding-block: clamp(2.4rem, 5vw, 4.6rem);
-}
-.studio-notes .eyeline {
-  margin: 0 0 0.8rem;
-}
-.studio-notes h2 {
-  font-size: clamp(2.1rem, 3.5vw, 3.4rem);
-}
-.studio-notes h2 a {
-  text-decoration: none;
-}
-.studio-notes h2 a:hover {
-  text-decoration: underline;
-}
-.studio-notes p:not(.eyeline) {
-  line-height: 1.6;
-  max-width: 48ch;
-}
 .fragment-share {
   margin-top: 0.75rem;
 }
@@ -981,9 +859,4 @@
   font:
     0.92rem/1.4 Arial,
     sans-serif;
-}
-@media (max-width: 680px) {
-  .studio-notes {
-    grid-template-columns: 1fr;
-  }
 }

@@ -17,11 +17,11 @@ import "./masthead.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Parallax Hearts | Poetry, Music & Stories",
+    default: "Parallax Hearts | Music, Poetry & Illustrated Stories",
     template: "%s",
   },
   description:
-    "Discover Crown of Phases poetry by Chad T., original Parallax Hearts music, and the stories of What the Town Keeps.",
+    "Explore the original music of Parallax Hearts, the illustrated stories of Vallen, and Crown of Phases poetry by Chad T.",
   applicationName: SITE_NAME,
   authors: [{ name: "Chad T.", url: SITE_URL + "/author/chad-t" }],
   creator: SITE_NAME,

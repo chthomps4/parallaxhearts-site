@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { mainNavigation, navigationCurrent } from "../config/navigation";
+import { navigationFor, navigationCurrent } from "../config/navigation";
 
 function NavigationLinks({
   pathname,
@@ -12,7 +12,7 @@ function NavigationLinks({
   pathname: string;
   onFollow?: () => void;
 }) {
-  return mainNavigation.map(([label, href]) => (
+  return navigationFor(pathname).map(([label, href]) => (
     <Link
       key={href}
       href={href}
@@ -20,6 +20,11 @@ function NavigationLinks({
       onClick={onFollow}
     >
       {label}
+      {href.startsWith("https:") && (
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M5 12l8-8M6 4h7v7" fill="none" stroke="currentColor" />
+        </svg>
+      )}
     </Link>
   ));
 }

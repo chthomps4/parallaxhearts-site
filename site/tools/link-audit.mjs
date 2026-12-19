@@ -8,20 +8,16 @@ const server = await startNextServer();
 const failures = [];
 const crownPage = "https://www.facebook.com/Crownofphases/";
 const musicPage = "https://www.facebook.com/ParallaxHearts/";
+const crownSite = "https://crownofphases.space/";
+const album = "https://soundcloud.com/parallax-hearts/sets/what-the-town-keeps";
 const destinations = new Map([
-  ["/", [crownPage]],
+  ["/", ["/music", "/project", album, "/graphic-novel/chapter-one/page-001", crownSite]],
   ["/crown-of-phases", [crownPage]],
   ["/poetry", [crownPage]],
   ["/collections", [crownPage]],
   ["/author/chad-t", [crownPage]],
   ["/quotes", [crownPage]],
-  [
-    "/music",
-    [
-      musicPage,
-      "https://soundcloud.com/parallax-hearts/sets/what-the-town-keeps",
-    ],
-  ],
+  ["/music", [musicPage, album]],
   ["/contact", [crownPage, musicPage]],
   ["/shop", ["https://ko-fi.com/parallaxhearts/shop"]],
   [
@@ -50,6 +46,13 @@ try {
       const encoded = href.replaceAll("&", "&amp;");
       if (!main.includes('href="' + encoded + '"'))
         failures.push(`${pathname}: missing content link ${href}`);
+    }
+    if (pathname === "/") {
+      const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/i)?.[1] ?? "";
+      for (const href of [crownPage, musicPage, "/crown-of-phases", "/poetry", "/collections"]) {
+        if (!footer.includes('href="' + href + '"'))
+          failures.push(`Homepage footer missing ${href}`);
+      }
     }
     if (response.status !== 200) {
       failures.push(`${name}: expected 200, received ${response.status}.`);

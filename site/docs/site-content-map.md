@@ -1,13 +1,13 @@
 # Site content map
 
-Parallax Hearts is the parent identity. Crown of Phases is the featured poetry collection; The Golden Section is its owner-selected anchor. The branch has 35 public HTML routes: 21 core/archive pages and 14 approved poem pages. `/story` remains a permanent alias to `/project`.
+The Parallax Hearts homepage introduces the music, then invites visitors into Vallen and the poetry of Chad T. Crown of Phases has its own page, and The Golden Section remains its owner-selected anchor. The [November 5 rebuild](site-audit-2026-11.md) included 21 core and archive pages and 14 approved poem pages. `/story` remains a permanent alias to `/project`.
 
 ## Core and preserved routes
 
 | URL | Purpose / source | Status |
 | --- | --- | --- |
-| `/` | Crown-first parent landing; `app/page.tsx` | Rebuilt |
-| `/crown-of-phases` | Collection and illustrated anchor feature | New |
+| `/` | Parallax Hearts homepage (`app/page.tsx`) with links to the album (`/music`), Vallen (`/project`), the visual novel (`/graphic-novel/chapter-one/page-001`) and [Crown of Phases](https://crownofphases.space/) | Rebuilt |
+| `/crown-of-phases` | Poetry by Chad T. with first readings, collections, recent poems and themes | New |
 | `/poetry` | Searchable/filterable archive | New |
 | `/sacred-geometry` | Mathematics, symbolism, accessible construction | New |
 | `/energy-healing` | Educational practice/evidence overview | New |

@@ -16,6 +16,7 @@ OUT = Path(os.environ.get("PARALLAX_QA_OUTPUT", str(ROOT / "docs/screenshots/aft
 OUT.mkdir(parents=True, exist_ok=True)
 PUBLIC = "http://127.0.0.1:3001"
 REVIEW = "http://127.0.0.1:3002"
+CROWN_SITE = "https://crownofphases.space/"
 POEMS = json.loads((ROOT / "content/poems.json").read_text())
 QUOTES = json.loads((ROOT / "content/quotes.json").read_text())
 TODAY = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
@@ -35,6 +36,26 @@ def load_images(page):
       await Promise.all([...document.images].map(image => image.decode().catch(() => {})));
       await document.fonts.ready;
     }""")
+
+
+def check_vallen_gallery(page):
+    gallery = page.get_by_role("group", name="Scenes from Vallen")
+    images = gallery.locator("img")
+    expect(images).to_have_count(3)
+
+    def expect_scene(number):
+        expect(gallery.get_by_role("status")).to_contain_text(f"Scene {number} of 3.")
+        for index in range(3):
+            expect(images.nth(index)).to_have_css("opacity", "1" if index == number - 1 else "0")
+
+    expect_scene(1)
+    gallery.get_by_role("button", name="Previous scene").click()
+    expect_scene(3)
+    next_scene = gallery.get_by_role("button", name="Next scene")
+    next_scene.click()
+    expect_scene(1)
+    next_scene.press("Enter")
+    expect_scene(2)
 
 
 with sync_playwright() as p:
@@ -93,7 +114,27 @@ with sync_playwright() as p:
         assert context.request.get(PUBLIC + route).status == 404
     interactions.append("Approved sitemap entries present; internal files and unknown poem remain inaccessible")
     page.goto(PUBLIC, wait_until="networkidle")
-    page.get_by_role("link", name="Read One Ticket", exact=True).first.click()
+    main = page.get_by_role("main")
+    expect(main.get_by_role("heading", level=1)).to_have_text("Parallax Hearts")
+    check_vallen_gallery(page)
+    nav = page.get_by_role("navigation", name="Primary navigation")
+    expect(nav.get_by_role("link", name="Crown of Phases", exact=True)).to_have_attribute("href", CROWN_SITE)
+    expect(main.get_by_role("link", name="Visit crownofphases.space")).to_have_attribute("href", CROWN_SITE)
+    for label, path in [
+        ("Listen to the music", "/music"),
+        ("Enter Vallen", "/project"),
+        ("Read chapter one", "/graphic-novel/chapter-one/page-001"),
+    ]:
+        link = main.get_by_role("link", name=label, exact=True)
+        expect(link).to_have_attribute("href", path)
+        link.click()
+        page.wait_for_url(PUBLIC + path)
+        page.goto(PUBLIC, wait_until="networkidle")
+    interactions.append("Parallax Hearts gallery, music, Vallen, visual novel and Crown site destinations PASS")
+
+    page.get_by_role("contentinfo").get_by_role("link", name="First readings").click()
+    page.wait_for_url(PUBLIC + "/crown-of-phases")
+    page.locator("h3").get_by_role("link", name="One Ticket", exact=True).click()
     page.wait_for_url(PUBLIC + "/poetry/one-ticket")
     assert page.url == PUBLIC + "/poetry/one-ticket"
     assert page.locator("h1").inner_text() == "One Ticket"
@@ -107,7 +148,7 @@ with sync_playwright() as p:
     assert page.get_by_role("link", name="Skip to content").evaluate("e=>e===document.activeElement")
     page.keyboard.press("Enter")
     assert page.locator("#main-content").evaluate("e=>e===document.activeElement")
-    interactions.append("Homepage anchor, canonical-link copy, stubbed native-share payload, and keyboard skip link PASS")
+    interactions.append("First readings, One Ticket, canonical-link copy, stubbed native-share payload, and keyboard skip link PASS")
 
     page.goto(REVIEW + "/poetry", wait_until="networkidle")
     search = page.get_by_role("searchbox", name="Find a poem")
@@ -210,8 +251,8 @@ with sync_playwright() as p:
     page.goto(REVIEW, wait_until="networkidle")
     load_images(page)
     page.screenshot(path=str(OUT / "home-1487.png"), full_page=True)
-    page.locator(".cover-grid").screenshot(path=str(OUT / "hero-section.png"))
-    page.locator(".studio-notes").screenshot(path=str(OUT / "author-and-music.png"))
+    page.get_by_role("region", name="Parallax Hearts").screenshot(path=str(OUT / "hero-section.png"))
+    page.get_by_role("region", name="Explore the work").screenshot(path=str(OUT / "explore-the-work.png"))
     context.close()
 
     mobile = browser.new_context(**p.devices["Pixel 5"], reduced_motion="reduce")
@@ -222,15 +263,21 @@ with sync_playwright() as p:
     links = page.get_by_role("navigation", name="Mobile navigation")
     expect(links).to_be_visible()
     page.keyboard.press("Tab")
-    expect(links.get_by_role("link", name="Crown of Phases")).to_be_focused()
+    expect(links.get_by_role("link", name="Music", exact=True)).to_be_focused()
+    expect(links.get_by_role("link", name="Crown of Phases", exact=True)).to_have_attribute("href", CROWN_SITE)
     page.keyboard.press("Escape")
     expect(links).to_be_hidden()
     expect(button).to_be_focused()
     button.click()
+    links.get_by_role("link", name="Vallen", exact=True).click()
+    page.wait_for_url(REVIEW + "/project")
+    expect(links).to_be_hidden()
+    page.goto(REVIEW + "/crown-of-phases", wait_until="networkidle")
+    button.click()
     links.get_by_role("link", name="Poetry archive", exact=True).click()
     page.wait_for_url(REVIEW + "/poetry")
     expect(links).to_be_hidden()
-    interactions.append("Pixel 5 emulation/reduced motion: menu focus, Escape, focus return, navigation reset PASS")
+    interactions.append("Pixel 5 emulation/reduced motion: menu focus, Escape, focus return, Vallen and poetry archive navigation reset PASS")
     mobile.close()
     browser.close()
 

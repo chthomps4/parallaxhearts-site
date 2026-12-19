@@ -33,11 +33,11 @@ Duplicate slugs are rejected without changing the file. Fill the new entry in `c
 | `heroImage`, `imageAlt` | Optional artwork and an accurate description written after inspecting the actual image. |
 | `imageWidth`, `imageHeight` | Actual pixel dimensions when artwork is present. These prevent layout shift. |
 | `shareImage` | Optional 1200×630 social card under `/images/poetry/`; otherwise the site generates a title card for this poem. |
-| `featured` | Whether this poem is eligible for the homepage's additional poetry selection. |
+| `featured` | Set to `true` to give the poem priority in the `PoetryShelf` component. This flag has no effect on the homepage or the Crown of Phases first readings. |
 | `textVerified` | Set `true` only after final text verification and owner approval. |
 | `sourceNotes` | Internal source and approval record. Never rendered or serialized to visitors. |
 
-The current homepage opens with **One Ticket**. The archive defaults to the latest verified publication date, then title.
+The Parallax Hearts homepage leads with music and directs poetry readers to [Crown of Phases](https://crownofphases.space/). The local archive at `/crown-of-phases` lists **One Ticket** among its first readings. The archive defaults to the latest verified publication date, then title.
 
 ## 2. Preview before approval
 
